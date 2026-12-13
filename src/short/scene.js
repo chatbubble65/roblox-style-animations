@@ -1,7 +1,7 @@
 // The stage, lighting, effects and avatar for the sample short.
 // createShort(container) -> { ready: Promise, renderAt(t), setSize(w,h) }
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadEmbeddedGltf } from '../load-gltf.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -244,7 +244,7 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
   // ---------------- avatar
   let bones, outfitDefault, outfitStar, sequinMats = [];
   const ready = new Promise((resolve, reject) => {
-    new GLTFLoader().load('./models/star.gltf.json', (gltf) => {
+    loadEmbeddedGltf('./models/star.gltf.json').then((gltf) => {
       const avatar = gltf.scene;
       const sequinTex = sparkleTexture(2600, 3);
       sequinTex.repeat.set(2, 2);
@@ -272,7 +272,7 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
       rimR.target = bones.Root;
       precomputeContacts(avatar);
       resolve();
-    }, undefined, reject);
+    }).catch(reject);
   });
 
   // Floor tiles light up where the feet touch: precompute contacts over the

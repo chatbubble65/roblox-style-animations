@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadEmbeddedGltf } from './load-gltf.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CLIPS } from './animations.js';
 
@@ -109,8 +109,7 @@ addEventListener('hashchange', () => {
 });
 
 // ---- load the Blender export
-new GLTFLoader().load(
-  './models/character.gltf.json',
+loadEmbeddedGltf('./models/character.gltf.json').then(
   (gltf) => {
     avatar = gltf.scene;
     avatar.traverse((o) => {
@@ -124,7 +123,6 @@ new GLTFLoader().load(
     const fromHash = CLIPS.find((c) => c.name.toLowerCase() === location.hash.slice(1));
     play(fromHash ? fromHash.name : 'Idle');
   },
-  (e) => { if (e.total) status.textContent = `Loading model… ${Math.round((e.loaded / e.total) * 100)}%`; },
   (err) => { status.textContent = 'Could not load the model'; console.error(err); },
 );
 

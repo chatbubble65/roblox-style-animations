@@ -8,13 +8,21 @@ const params = new URLSearchParams(location.search);
 const RENDER = params.has('render'); // used by scripts/render-short.mjs
 if (RENDER) document.body.classList.add('render');
 
-const short = createShort(stage, { pixelRatio: RENDER ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, 2) });
-const canvas = short.renderer.domElement;
+// The rendered video never depends on the live 3D scene: if WebGL or the model
+// fails, the video player still works and only the Live 3D button is disabled.
+let short = null, liveError = null;
+try {
+  short = createShort(stage, { pixelRatio: RENDER ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, 2) });
+} catch (e) {
+  liveError = e;
+  console.error(e);
+}
+const canvas = short?.renderer.domElement;
 
 function resize() {
   const { clientWidth: w, clientHeight: h } = stage;
   stage.style.setProperty('--h', h + 'px');
-  short.setSize(w, h);
+  short?.setSize(w, h);
 }
 const ro = new ResizeObserver(() => { resize(); draw(); });
 ro.observe(stage);
@@ -33,7 +41,7 @@ function overlays(t) {
 
 let t = 0, playing = false, last = 0, videoMode = !RENDER;
 function draw() {
-  if (videoMode) return;
+  if (videoMode || !short) return;
   short.renderAt(t);
   overlays(t);
 }
@@ -45,12 +53,19 @@ window.renderFrame = async (time) => {
   await new Promise((r) => requestAnimationFrame(() => r()));
 };
 
-short.ready.then(() => {
+function liveUnavailable(e) {
+  liveError = e;
+  console.error(e);
+  $('loading')?.remove();
+  $('mode').disabled = true;
+  $('mode').title = 'Live 3D could not start in this browser; the video still plays.';
+  if (!RENDER) window.setMode(true);
+}
+(short ? short.ready : Promise.reject(liveError)).then(() => {
   $('loading')?.remove();
   window.shortReady = true;
   if (RENDER) { videoMode = false; draw(); return; }
-  window.setMode(true);
-}).catch((e) => { $('loading').textContent = 'Could not load the scene'; console.error(e); });
+}).catch(liveUnavailable);
 
 if (!RENDER) {
   const video = $('video');
@@ -66,12 +81,14 @@ if (!RENDER) {
     $('mode').setAttribute('aria-pressed', String(v));
     $('mode').textContent = v ? 'Video with sound' : 'Live 3D';
     video.style.display = v ? 'block' : 'none';
-    canvas.style.display = v ? 'none' : 'block';
+    if (canvas) canvas.style.display = v ? 'none' : 'block';
     $('cap').style.display = $('flash').style.display = $('vig').style.display = v ? 'none' : '';
     if (v) { video.currentTime = t; if (playing) video.play().catch(() => {}); }
-    else { video.pause(); t = video.currentTime % DURATION; draw(); }
+    else { if (!window.shortReady) { setMode(true); return; } video.pause(); t = video.currentTime % DURATION; draw(); }
   }
   $('mode').addEventListener('click', () => setMode(!videoMode));
+  setMode(true);
+  $('loading')?.remove();
   $('play').addEventListener('click', () => setPlay(!playing));
   $('restart').addEventListener('click', () => { t = 0; video.currentTime = 0; draw(); setPlay(true); });
   $('scrub').addEventListener('input', (e) => {
@@ -80,7 +97,7 @@ if (!RENDER) {
     setPlay(false);
     draw();
   });
-  video.addEventListener('error', () => setMode(false));
+  video.addEventListener('error', () => { if (window.shortReady) setMode(false); });
   function loop(now) {
     if (playing && !videoMode) {
       t = (t + (now - last) / 1000) % DURATION;
