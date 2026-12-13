@@ -34,3 +34,33 @@ is identity and the avatar faces +Z, so keyframes are plain Euler angles in degr
 In `src/animations.js`, write a function that returns
 `new THREE.AnimationClip(name, duration, [rot(...), pos(...)])`, then add it to `CLIPS`.
 A button for it appears in the viewer automatically.
+
+---
+
+# Sample short: 4-second vertical scene (`short.html`)
+
+A full scene in the style of 3D Roblox Shorts: vertical 9:16, 1080×1920, 30 fps, with original music
+and sound effects. Prompt: *"What if you were Michael Jackson?"*
+
+```
+blender/build_r15.py         15-part rig (elbows, wrists, knees, ankles), two outfits on one skeleton
+src/short/choreo.js          choreography: poses, timing, easing, camera moves (pure function of time)
+src/short/scene.js           stage, light-up floor, beams, crowd, bloom, sparkle burst, shockwave, glint
+src/short/main.js            player: live 3D / rendered video, play, restart, scrub
+scripts/make_audio.py        original 120 bpm groove + synced sound effects (no copyrighted music)
+scripts/frames.mjs           captures exact frames in headless Chromium
+scripts/render-short.sh      frames + audio -> public/media/short.mp4
+```
+
+```bash
+npm run model:star     # rebuild the 15-part avatar in Blender
+npm run render:short   # render public/media/short.mp4 (about a minute)
+npm run dev            # then open http://localhost:5173/short.html
+```
+
+Shot list (seconds): 0–0.4 intro and caption pop · 0.4–0.8 spin, sparkle burst and outfit change ·
+0.84 landing on the hat-touch pose with an impact ring · 1.3–2.9 moonwalk across light-up tiles ·
+2.95–3.35 spin · 3.46–4.0 toe-stand finish with a glove glint and a slow push-in.
+
+To make a new short: copy `choreo.js`, change the poses, keyframe times and camera keys,
+then change the caption in `short.html` and run `npm run render:short`.
