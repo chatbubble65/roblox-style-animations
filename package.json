@@ -1,0 +1,21 @@
+{
+  "name": "roblox-style-animations",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "model": ".venv/bin/python blender/build_character.py --out public/models/character.glb --blend blender/out/character.blend",
+    "dev": "vite",
+    "build": "npm run model && vite build",
+    "preview": "vite preview",
+    "shot": "NODE_PATH=$(npm root -g) node scripts/screenshot.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "type": "module"
+}

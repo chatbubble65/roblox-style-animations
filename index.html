@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocky avatar animations</title>
+<meta name="claude:search" content="A 3D viewer that plays animations on a blocky, rigged avatar modelled in Blender and animated in Three.js. Pick a clip such as idle, walk, run, jump, wave or dance, change its speed, pause it, and drag to orbit the camera. It looks like a bright toy-like game character on a green baseplate under a blue sky, in the style of block-avatar games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#4fb3e8,#0b1726);--ink:light-dark(#10223a,#eef4fb);--panel:light-dark(#ffffff,#13263d);--accent:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+header{padding:16px 20px 0;max-width:1240px;width:100%;margin:0 auto}
+h1{font:600 clamp(28px,5vw,44px)/1.05 Fredoka,system-ui,sans-serif;margin:0;color:#fff}
+header p{margin:6px 0 0;color:#fff;opacity:.9;max-width:62ch}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;padding:16px 20px 20px;max-width:1240px;width:100%;margin:0 auto}
+#stage{position:relative;border-radius:18px;overflow:hidden;min-height:60vh;background:#87cefa}
+#stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+#status{position:absolute;left:16px;bottom:14px;background:rgb(0 0 0/.45);color:#fff;padding:4px 10px;border-radius:999px;font-size:14px}
+aside{background:var(--panel);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:18px;align-self:start}
+h2{font:600 18px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 8px}
+#clips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:600 16px Fredoka,system-ui,sans-serif;min-height:44px;border-radius:12px;border:2px solid light-dark(#cfe0ee,#2a4566);background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+.row{display:flex;gap:8px}.row button{flex:1}
+small{opacity:.75;font-size:13px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#stage{min-height:56vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Blocky avatar animations</h1>
+  <p>Modelled and rigged in Blender, animated with Three.js keyframes. Drag to orbit, scroll or pinch to zoom.</p>
+</header>
+<main>
+  <div id="stage"><div id="status">Loading model…</div></div>
+  <aside>
+    <section>
+      <h2>Animation</h2>
+      <div id="clips"></div>
+    </section>
+    <section>
+      <label for="speed">Speed <span id="speedOut">1.0×</span></label>
+      <input id="speed" type="range" min="0.1" max="2" step="0.1" value="1">
+      <label for="fade">Blend time <span id="fadeOut">0.3 s</span></label>
+      <input id="fade" type="range" min="0" max="1" step="0.05" value="0.3">
+    </section>
+    <div class="row">
+      <button id="play" aria-pressed="false">Pause</button>
+      <button id="spin" aria-pressed="false">Turntable</button>
+    </div>
+    <small>Keyframes live in src/animations.js; the model comes from blender/build_character.py.</small>
+  </aside>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
