@@ -46,6 +46,7 @@ const T = {
   kidPick: wordTime(9, 'somewhere') + 0.1,
   kidMw: wordTime(9, 'still') - 0.1,
   confetti: wordTime(9, 'moonwalk'),
+  ask: s[10],                                    // the closing question to the viewer
 };
 T.camDown = Math.max(T.hide + 0.6, e[8] - 0.9);  // hold on the light for a moment, then come down
 const KID = 0.6;                                 // kid-sized avatar
@@ -78,6 +79,8 @@ const BEND = P({
   RightUpperArm: [-60, 0, 5], RightLowerArm: [-10, 0, 0], LeftUpperArm: [-20, 0, 10],
   LeftUpperLeg: [-30, 0, 0], LeftLowerLeg: [60, 0, 0], LeftFoot: [-25, 0, 0], RightUpperLeg: [-30, 0, 0], RightLowerLeg: [60, 0, 0], RightFoot: [-25, 0, 0],
 });
+const ASK = P({ ...STAND, RightUpperArm: [-88, 0, -6], RightLowerArm: [-4, 0, 0], LeftUpperArm: [-10, 0, 34], LeftLowerArm: [-80, 0, 0], LeftHand: [0, 0, 20], Head: [-6, 0, 10], UpperTorso: [-3, 0, 4] });
+const ASK2 = P({ ...ASK, Head: [-8, 6, -8], RightUpperArm: [-92, 0, -4] });
 const ADMIRE = P({ ...STAND, RightUpperArm: [-75, 0, 18], RightLowerArm: [-62, 0, 0], Head: [18, -10, 6], LeftUpperArm: [-35, 0, -8], LeftLowerArm: [-70, 0, 0] });
 
 // Jackson-5 style step-touch: side to side on the beat, finger snaps; `big` adds the "point up" move.
@@ -222,7 +225,8 @@ const brotherExtras = BROTHERS.map((b) => ({
 }));
 
 const KID_START_X = 5.5, PICK_X = WALK_END_X + 0.9;
-const KMW = moonwalkKeys(T.kidMw + 0.2, D - 0.4);
+const KMW = moonwalkKeys(T.kidMw + 0.2, T.ask - 0.2);
+const KID_END_X = PICK_X - Math.min(3.2, 1.3 * (T.ask - 0.4 - T.kidMw));
 const kidExtra = {
   tint: { Shirt: '#e8473f', Pants: '#2c3e78' },
   visible: (t) => t > T.kidIn,
@@ -231,13 +235,13 @@ const kidExtra = {
       [0, STAND], [T.kidPick - 0.55, STAND], [T.kidPick - 0.1, BEND, 'out'], [T.kidPick + 0.15, BEND],
       [T.kidPick + 0.55, ADMIRE, 'io'], [T.kidMw - 0.1, ADMIRE], [T.kidMw + 0.15, HAT_TIP, 'back'],
       ...KMW.keys,
-      [D, CHEER, 'out'],
+      [T.ask + 0.15, ASK, 'back'], [T.ask + 1.4, ASK2, 'io'], [D, ASK, 'io'],
     ],
     layers: [{ a: T.kidIn + 0.2, b: T.kidPick - 0.55, fade: 0.2, fn: (t) => walk(t, 2.6) }],
     pos: [[0, [KID_START_X, 0, 1.6]], [T.kidIn, [KID_START_X, 0, 1.6]], [T.kidPick - 0.5, [PICK_X, 0, 1.6], 'lin'],
-      [T.kidMw + 0.2, [PICK_X, 0, 1.6]], [D - 0.4, [PICK_X - 3.2, 0, 1.6], 'lin'], [D, [PICK_X - 3.2, 0, 1.6]]],
+      [T.kidMw + 0.2, [PICK_X, 0, 1.6]], [T.ask - 0.2, [KID_END_X, 0, 1.6], 'lin'], [D, [KID_END_X, 0, 1.6]]],
     yaw: [[0, [-90]], [T.kidPick - 0.5, [-90]], [T.kidPick - 0.2, [-20], 'io'], [T.kidMw, [-20]], [T.kidMw + 0.25, [90], 'io'],
-      [D - 0.5, [90]], [D, [30], 'io']],
+      [T.ask - 0.2, [90]], [T.ask + 0.15, [0], 'io'], [D, [0]]],
     scale: [[0, [KID]]],
   }),
 };
@@ -270,7 +274,9 @@ const CAM = [
   [T.kidIn + 0.4, [WALK_END_X + 2.4, 3.2, 17, WALK_END_X + 1.6, 2.0, 1.4], 'io'],
   [T.kidPick, [PICK_X + 0.8, 2.6, 14.5, PICK_X, 1.8, 1.6], 'io'],         // the kid picks it up
   [T.kidMw + 0.3, [PICK_X + 4.5, 2.8, 15.5, PICK_X - 0.8, 2.1, 1.6], 'io'],
-  [D, [PICK_X + 1.5, 3.4, 17, PICK_X - 2.8, 2.4, 1.6], 'lin'],
+  [T.ask - 0.2, [KID_END_X + 4.3, 3.4, 17, KID_END_X + 0.2, 2.4, 1.6], 'lin'],
+  [T.ask + 0.5, [KID_END_X + 0.4, 2.7, 12.5, KID_END_X, 2.3, 1.6], 'io'],   // the kid asks the viewer
+  [D, [KID_END_X + 0.3, 2.6, 11.2, KID_END_X, 2.3, 1.6], 'lin'],
 ];
 const LANDS = [T.groupSpin + 0.45, T.swap + 0.26, T.toe, T.legend + 0.25];
 function cameraAt(camera, t) {
@@ -381,4 +387,5 @@ export const MJ_LIFE = {
    9  The lights go out to one spotlight. He looks up into it; the camera follows the light up.
          When it comes back down, the stage is empty: only the glove, in the spotlight.
    10 Warm light returns. A kid walks in, picks up the glove, and tries a moonwalk. Phones go up, confetti.
+   11 The question: the kid turns to the camera and points at the viewer. Close-up, slow push-in.
 */

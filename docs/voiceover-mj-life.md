@@ -1,7 +1,7 @@
-# Voiceover sheet: "The life of Michael Jackson" (about 49 s)
+# Voiceover sheet: "The life of Michael Jackson" (about 50 s)
 
 Generate one audio file per line with Higgsfield and save them as
-`public/media/vo/mj-life/1.mp3` … `10.mp3` (or all `.wav`). Voice only: no music or effects.
+`public/media/vo/mj-life/1.mp3` … `11.mp3` (or all `.wav`). Voice only: no music or effects.
 Use the **same voice for every line**.
 
 **Voice:** a warm storytelling narrator (documentary meets YouTube Shorts). A Higgsfield preset voice:
@@ -24,6 +24,7 @@ Generating needs the **full** Higgsfield connector (https://higgsfield.ai/mcp?ta
 | 8.mp3 | 2009 | He's rehearsing a huge comeback: fifty shows in London. | Hopeful |
 | 9.mp3 | | Weeks before opening night, his heart stops. He was fifty. | Quiet and gentle; a breath before "his heart stops". No drama, just respect |
 | 10.mp3 | | But the music never stopped... and somewhere, a kid is still learning to moonwalk. | Soft, then a warm smile on "moonwalk" |
+| 11.mp3 | | So... what would YOU do if you found the glove? | A direct, playful question to the viewer, smiling; lean on "YOU" |
 
 Then:
 

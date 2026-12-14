@@ -266,6 +266,8 @@ if STORY and STORY["id"] == "mj-life":
     add(cheer(DUR - T["kidMw"]) * np.linspace(0.1, 0.5, int((DUR - T["kidMw"]) * SR)), T["kidMw"], 0.25)
     add(boom() * 0.4, T["confetti"], 0.4)
     add(chime(2349.0), T["confetti"] + 0.1, 0.35)
+    if "ask" in T:
+        add(chime(1760.0) * 0.6, T["ask"] + 0.15, 0.3)                   # the question
 elif STORY:
     # Same moments as src/short/stories/moonwalk-story.js (keep these formulas in step).
     Ls = STORY["lines"]

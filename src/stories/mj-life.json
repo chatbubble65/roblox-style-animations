@@ -4,7 +4,7 @@
     "The life of",
     "Michael Jackson"
   ],
-  "voiceDirection": "Warm, storytelling narrator (documentary-meets-YouTube-Shorts). Lines 1-3 light and nostalgic; 4-6 rising excitement, 'moonwalk' and 'King of Pop' with real awe; line 7 slower and heavier, then relief on 'not guilty'; line 8 hopeful; line 9 quiet and gentle, with a breath before 'his heart stops' - no drama, just respect; line 10 soft, then a warm smile on 'moonwalk'. Do not imitate Michael Jackson's voice. No music or effects in the voice files.",
+  "voiceDirection": "Warm, storytelling narrator (documentary-meets-YouTube-Shorts). Lines 1-3 light and nostalgic; 4-6 rising excitement, 'moonwalk' and 'King of Pop' with real awe; line 7 slower and heavier, then relief on 'not guilty'; line 8 hopeful; line 9 quiet and gentle, with a breath before 'his heart stops' - no drama, just respect; line 10 soft, then a warm smile on 'moonwalk'. Do not imitate Michael Jackson's voice. No music or effects in the voice files. Line 11 is a direct, friendly question to the viewer, smiling.",
   "leadIn": 0.5,
   "gap": 0.4,
   "tail": 1.6,
@@ -76,7 +76,13 @@
       "text": "But the music never stopped... and somewhere, a kid is still learning to *moonwalk.",
       "start": 42.24,
       "end": 47.88
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if you found the *glove?",
+      "start": 48.28,
+      "end": 51.48
     }
   ],
-  "duration": 49.48
+  "duration": 53.08
 }
