@@ -1,11 +1,20 @@
 import '@fontsource/luckiest-guy/400.css';
 import { createShort } from './scene.js';
-import { DURATION, FX, EASE } from './choreo.js';
+import { EASE, SAMPLE } from './choreo.js';
+import { MOONWALK_STORY } from './stories/moonwalk-story.js';
+
+// ?story=<id> picks the choreography; the 4-second sample is the default.
+const CHOREOS = { sample: SAMPLE, 'moonwalk-story': MOONWALK_STORY };
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
 const params = new URLSearchParams(location.search);
-const RENDER = params.has('render'); // used by scripts/render-short.mjs
+const RENDER = params.has('render'); // used by scripts/frames.mjs
+const CHOREO = CHOREOS[params.get('story') || document.body.dataset.story] || SAMPLE;
+const DURATION = CHOREO.duration;
+const FX = CHOREO.fx;
+const LAND0 = [].concat(FX.land)[0];
+document.getElementById('scrub').max = String(DURATION);
 if (RENDER) document.body.classList.add('render');
 // ?nocap renders a clean plate (no caption) for Remotion to caption.
 if (params.has('nocap')) document.getElementById('cap').style.visibility = 'hidden';
@@ -14,7 +23,7 @@ if (params.has('nocap')) document.getElementById('cap').style.visibility = 'hidd
 // fails, the video player still works and only the Live 3D button is disabled.
 let short = null, liveError = null;
 try {
-  short = createShort(stage, { pixelRatio: RENDER ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, 2) });
+  short = createShort(stage, { choreo: CHOREO, pixelRatio: RENDER ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, 2) });
 } catch (e) {
   liveError = e;
   console.error(e);
@@ -32,12 +41,13 @@ ro.observe(stage);
 // HTML overlays that belong to the frame (captions, flash) are driven by t too.
 function overlays(t) {
   const u = Math.min(1, t / 0.28);
-  const s = t < 0.28 ? 0.8 + 0.2 * EASE.back(u) : 1 + 0.03 * Math.exp(-(t - FX.land) * 6) * (t > FX.land ? 1 : 0);
+  const s = t < 0.28 ? 0.8 + 0.2 * EASE.back(u) : 1 + 0.03 * Math.exp(-(t - LAND0) * 6) * (t > LAND0 ? 1 : 0);
   $('cap').style.transform = `scale(${s.toFixed(4)})`;
   // Caption is visible from frame 0 (Shorts often use the first frame as the thumbnail).
   $('cap').style.opacity = '1';
   const [a, b] = FX.flash;
-  const f = t < a || t > b ? 0 : t < 0.62 ? (t - a) / (0.62 - a) : 1 - (t - 0.62) / (b - 0.62);
+  const m = FX.burst;
+  const f = t < a || t > b ? 0 : t < m ? (t - a) / (m - a) : 1 - (t - m) / (b - m);
   $('flash').style.opacity = (f * 0.85).toFixed(3);
 }
 

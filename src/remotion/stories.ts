@@ -11,16 +11,64 @@
 //   - A beat changes when the picture changes (spin, landing, new move).
 //   - Build to a payoff: setup -> twist -> escalation -> punchline.
 
-export type Beat = { start: number; end: number; text: string };
+import moonwalkStory from '../stories/moonwalk-story.json';
+
+export type Beat = { start: number; end: number; text: string; spread?: boolean };
+export type VoiceLine = { n: number; text: string; start: number; end: number };
 export type Story = {
   id: string;
   title: [string, string]; // line 1 (white), line 2 (yellow)
   video: string;
   seconds: number;
   beats: Beat[];
+  // Narrated stories: one voice file per line at public/media/vo/<id>/<n>.<ext>
+  voice?: { lines: VoiceLine[]; ext: string } | null;
 };
 
+type NarratedJson = {
+  id: string; title: string[]; duration: number; lines: VoiceLine[];
+  voiceFiles?: boolean; voiceExt?: string;
+};
+
+// Turn narration lines into caption beats of at most 4 words, breaking at pauses,
+// timed by how much of the line each chunk takes to say (estimated from characters).
+export function beatsFromLines(lines: VoiceLine[], maxWords = 4): Beat[] {
+  const beats: Beat[] = [];
+  for (const line of lines) {
+    const words = line.text.split(/\s+/).filter(Boolean);
+    const chunks: string[][] = [];
+    let cur: string[] = [];
+    for (const w of words) {
+      cur.push(w);
+      if (cur.length >= maxWords || /[.,!?…]$|\.\.\.$/.test(w)) { chunks.push(cur); cur = []; }
+    }
+    if (cur.length) chunks.push(cur);
+    const weight = (c: string[]) => c.join(' ').replace(/\*/g, '').length + 2;
+    const total = chunks.reduce((a, c) => a + weight(c), 0);
+    let t = line.start;
+    for (const c of chunks) {
+      const d = ((line.end - line.start) * weight(c)) / total;
+      beats.push({ start: t, end: t + d, text: c.join(' '), spread: true });
+      t += d;
+    }
+  }
+  return beats;
+}
+
+function narrated(j: NarratedJson, video: string): Story {
+  return {
+    id: j.id,
+    title: [j.title[0], j.title[1]],
+    video,
+    seconds: j.duration,
+    beats: beatsFromLines(j.lines),
+    voice: j.voiceFiles ? { lines: j.lines, ext: j.voiceExt || 'mp3' } : null,
+  };
+}
+
 export const STORIES: Story[] = [
+  // Narrated story: script + timing live in src/stories/moonwalk-story.json (shared with the 3D scene).
+  narrated(moonwalkStory as NarratedJson, 'media/moonwalk-story-clean.mp4'),
   {
     id: 'moonwalk',
     title: ['What if you were', 'Michael Jackson?'],

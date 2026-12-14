@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     chunkSizeWarningLimit: 1000,
-    rollupOptions: { input: { main: 'index.html', short: 'short.html' } },
+    rollupOptions: { input: { main: 'index.html', short: 'short.html', story: 'story.html' } },
   },
   server: { host: true, port: 5173 },
 });

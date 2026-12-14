@@ -91,3 +91,34 @@ Keep beats to 2–5 words and change them when the picture changes.
 
 Remotion is free for individuals and small companies (3 people or fewer); larger companies need
 a company licence. See https://www.remotion.dev/license.
+
+---
+
+# Narrated stories (voiceover by Higgsfield, captions by Remotion)
+
+One file holds each story's script and timing, shared by every step:
+`src/stories/<id>.json`: title, voice direction, and the narration lines with start/end times.
+
+```
+src/stories/moonwalk-story.json        script + timing (the source of truth)
+src/short/stories/moonwalk-story.js    3D choreography placed relative to the lines (+ shot list)
+scripts/make_audio.py --story ...      music + effects timed to the same moments
+scripts/render-story.sh <id>           clean 3D video -> public/media/<id>-clean.mp4
+src/remotion/stories.ts                captions built from the lines; voice files + music ducking
+scripts/sync-vo.mjs <id>               fit all timing to the real voice files
+docs/voiceover-<id>.md                 the voiceover sheet: lines, delivery, file names
+story.html                             player page for the story
+```
+
+Workflow for a new story:
+1. Write the narration in `src/stories/<id>.json` and the choreography in `src/short/stories/<id>.js`.
+2. Generate one voice file per line with Higgsfield into `public/media/vo/<id>/<n>.mp3`.
+3. Then run:
+
+```bash
+node scripts/sync-vo.mjs <id>
+bash scripts/render-story.sh <id>
+npm run captions -- <id> public/media/<id>.mp4
+```
+
+Without voice files, the same steps produce a preview timed to estimated line lengths.

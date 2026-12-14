@@ -1,12 +1,18 @@
 // The stage, lighting, effects and avatar for the sample short.
-// createShort(container) -> { ready: Promise, renderAt(t), setSize(w,h) }
+// createShort(container, { choreo }) -> { ready: Promise, renderAt(t), setSize(w,h) }
+//
+// choreo (see choreo.js SAMPLE and stories/*.js):
+//   duration, applyPose(bones,t), cameraAt(camera,t), swapT (outfit change time),
+//   fx: { burst, land: [times], glint, confetti? }
+//   optional: stage(t) 0..1 light level, hype(t) 0..1 crowd excitement,
+//             glove(t, handPos) -> null | { pos: [x,y,z], spin }
 import * as THREE from 'three';
 import { loadEmbeddedGltf } from '../load-gltf.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { applyPose, cameraAt, BONES, SWAP_T, FX } from './choreo.js';
+import { BONES, SAMPLE } from './choreo.js';
 
 // Deterministic pseudo-random numbers.
 function rng(seed) {
@@ -75,7 +81,11 @@ function beam(color, from, to, radius) {
   return m;
 }
 
-export function createShort(container, { pixelRatio = Math.min(devicePixelRatio, 2) } = {}) {
+export function createShort(container, { pixelRatio = Math.min(devicePixelRatio, 2), choreo = SAMPLE } = {}) {
+  const { applyPose, cameraAt, swapT: SWAP_T, fx: FX } = choreo;
+  const lands = [].concat(FX.land || []);
+  const stageAt = choreo.stage || (() => 1);
+  const hypeAt = choreo.hype || (() => 0.4);
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(pixelRatio);
   renderer.shadowMap.enabled = true;
@@ -180,9 +190,19 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
   const cr = rng(42);
   const crowdMat = new THREE.MeshStandardMaterial({ color: '#06030a', roughness: 1 });
   const phones = [];
+  const fans = [];
+  const armGeo = new THREE.BoxGeometry(0.4, 1.3, 0.4);
+  armGeo.translate(0, -0.6, 0);
   for (let i = 0; i < 26; i++) {
     const g = new THREE.Group();
     const h = 0.6 + cr() * 0.4;
+    const arms = [-1, 1].map((side) => {
+      const a = new THREE.Mesh(armGeo, crowdMat);
+      a.position.set(side * 0.95, h + 0.7, 0);
+      g.add(a);
+      return a;
+    });
+    fans.push({ g, arms, phase: cr() * Math.PI * 2, thresh: cr() });
     const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 0.8), crowdMat);
     body.position.y = h;
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.95, 0.95), crowdMat);
@@ -195,9 +215,10 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
       const phone = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.4, 0.05), new THREE.MeshBasicMaterial({ color: '#7d7a70' }));
       phone.position.set(0.85, h + 2.7, 0.2);
       g.add(arm, phone);
-      phones.push(phone);
+      phones.push({ phone, arm, thresh: 0.3 + cr() * 0.4 });
     }
     g.position.set(-14 + i * 1.15 + cr() * 0.4, -3.1, 6.8 + cr() * 1.6);
+    fans[fans.length - 1].y0 = g.position.y;
     crowd.add(g);
   }
   scene.add(crowd);
@@ -226,6 +247,37 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
   const glint = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
   scene.add(glint);
 
+  // The glove that falls from the sky (story): a sparkly block glove with a glow.
+  const gloveProp = new THREE.Group();
+  const gloveMat = new THREE.MeshStandardMaterial({ color: '#f4f4ff', roughness: 0.22, metalness: 0.55, emissive: '#ffffff', emissiveIntensity: 0.12 });
+  gloveMat.emissiveMap = sparkleTexture(3000, 11);
+  const palm = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.42, 0.95), gloveMat);
+  const cuff = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.16, 1.0), gloveMat);
+  cuff.position.y = 0.28;
+  const thumb = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.3, 0.26), gloveMat);
+  thumb.position.set(0.55, 0, 0.1);
+  [palm, cuff, thumb].forEach((m) => { m.castShadow = true; gloveProp.add(m); });
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: '#fff3d0' }));
+  halo.scale.set(1.5, 1.5, 1);
+  gloveProp.add(halo);
+  gloveProp.visible = false;
+  scene.add(gloveProp);
+  const gloveLight = new THREE.PointLight('#fff1d0', 0, 9, 2);
+  scene.add(gloveLight);
+
+  // Confetti (story finale): deterministic falling squares.
+  const NC = 260, cf = rng(77);
+  const confetti = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.22, 0.14), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), NC);
+  const cpal = ['#ff4fb8', '#ffd23f', '#3fe0ff', '#ffffff', '#8b5cff'].map((c) => new THREE.Color(c));
+  const cdata = Array.from({ length: NC }, (_, i) => {
+    confetti.setColorAt(i, cpal[i % cpal.length]);
+    return { x: cf() * 16 - 9, z: cf() * 8 - 3, y0: 11 + cf() * 6, v: 2.2 + cf() * 1.8, sway: cf() * 6, spin: 2 + cf() * 6 };
+  });
+  confetti.frustumCulled = false;
+  confetti.visible = false;
+  scene.add(confetti);
+  const cm = new THREE.Matrix4(), cq = new THREE.Quaternion(), ce = new THREE.Euler(), cv = new THREE.Vector3(), cs = new THREE.Vector3(1, 1, 1);
+
   // ---------------- post-processing
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -242,10 +294,10 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
   }
 
   // ---------------- avatar
-  let bones, outfitDefault, outfitStar, sequinMats = [];
+  let bones, avatar, outfitDefault, outfitStar, sequinMats = [];
   const ready = new Promise((resolve, reject) => {
     loadEmbeddedGltf('./models/star.gltf.json').then((gltf) => {
-      const avatar = gltf.scene;
+      avatar = gltf.scene;
       const sequinTex = sparkleTexture(2600, 3);
       sequinTex.repeat.set(2, 2);
       const gloveTex = sparkleTexture(3000, 5);
@@ -280,7 +332,7 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
   function precomputeContacts(avatar) {
     const v = new THREE.Vector3();
     const last = new Map();
-    for (let f = 0; f <= 240; f++) {
+    for (let f = 0; f <= Math.ceil(choreo.duration * 60); f++) {
       const t = f / 60;
       applyPose(bones, t);
       avatar.updateMatrixWorld(true);
@@ -303,27 +355,44 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
     cameraAt(camera, t);
     outfitStar.visible = t >= SWAP_T;
     outfitDefault.visible = t < SWAP_T;
+    avatar.updateMatrixWorld(true);
+    const lvl = stageAt(t), hype = hypeAt(t);
+    const dim = lvl * lvl; // perceptual: colours are linear, so square the level for emissive props
+    rimL.intensity = rimR.intensity = 500 * lvl;
+    key.intensity = 560 + 340 * lvl; // softer lone spotlight while the stage is dark
+    beams.forEach((bm, i) => (bm.material.uniforms.strength.value = (i === 2 ? 0.11 : 0.11 * lvl)));
 
     // tiles: foot contacts + beat-synced random pulses
     const b = Math.floor(t / beat), bt = t - b * beat;
     tiles.forEach((tile, i) => {
-      let k = 0.05;
+      let k = 0.05 * lvl;
       for (const tc of tile.contacts) if (tc <= t) k = Math.max(k, 1.5 * Math.exp(-(t - tc) * 2.2));
       const r = rng(i * 131 + b * 7)();
-      if (r < 0.22) k = Math.max(k, 0.7 * Math.exp(-bt * 5));
+      if (r < 0.22) k = Math.max(k, 0.7 * lvl * Math.exp(-bt * 5));
       tile.m.material.emissiveIntensity = k;
     });
     // bulbs chase, LED columns pulse, beams sway
     for (let i = 0; i < bulbs.count; i++) {
       const on = (i + Math.floor(t * 12)) % 3 === 0;
-      bulbs.setColorAt(i, bulbColor.set(on ? '#fff0c8' : '#6a4a2a'));
+      bulbs.setColorAt(i, bulbColor.set(on ? '#fff0c8' : '#6a4a2a').multiplyScalar(dim));
     }
     bulbs.instanceColor.needsUpdate = true;
-    leds.forEach((l, i) => l.material.color.setHSL(((i * 0.17 + t * 0.25) % 1), 1, 0.55 + 0.1 * Math.sin(t * 8 + i)));
+    leds.forEach((l, i) => l.material.color.setHSL(((i * 0.17 + t * 0.25) % 1), 1, (0.55 + 0.1 * Math.sin(t * 8 + i)) * dim));
     beams[0].rotation.z = Math.sin(t * 1.6) * 0.12;
     beams[1].rotation.z = Math.sin(t * 1.6 + 2) * 0.12;
-    star.material.color.setHSL(0.13, 1, 0.5 + 0.12 * Math.exp(-(t % beat) * 6));
-    phones.forEach((p, i) => (p.position.x = 0.85 + Math.sin(t * 3 + i) * 0.15));
+    star.material.color.setHSL(0.13, 1, (0.5 + 0.12 * Math.exp(-(t % beat) * 6)) * dim);
+    phones.forEach((p, i) => {
+      p.phone.position.x = 0.85 + Math.sin(t * 3 + i) * 0.15;
+      p.phone.visible = p.arm.visible = hype > p.thresh;
+    });
+    // crowd: still when bored, arms up and jumping when hyped (on the beat)
+    fans.forEach((f) => {
+      const on = hype > f.thresh * 0.9;
+      const jump = on ? Math.abs(Math.sin(t * Math.PI * 2 + f.phase)) * 0.45 * hype : 0;
+      f.g.position.y = f.y0 + jump;
+      const raise = on ? Math.min(1, (hype - f.thresh * 0.9) * 3) : 0;
+      f.arms.forEach((a, k) => (a.rotation.z = (k ? 1 : -1) * (0.15 + raise * (2.5 + 0.25 * Math.sin(t * 9 + f.phase + k)))));
+    });
     sequinMats.forEach((m, i) => {
       m.emissiveMap.offset.set((Math.floor(t * 15) * 0.137) % 1, (Math.floor(t * 15) * 0.291 + i * 0.5) % 1);
     });
@@ -344,11 +413,37 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
     burstGeo.attributes.position.needsUpdate = true;
     burst.material.opacity = bt0 < 0 ? 0 : Math.max(0, 1 - bt0 / 1.4);
     burst.material.size = 0.4 * (1 + 0.25 * Math.sin(t * 40));
-    const rt = t - FX.land;
+    const landT = lands.filter((x) => x <= t).pop();
+    const rt = landT === undefined ? -1 : t - landT;
     ring.visible = rt > 0 && rt < 0.7;
     ring.scale.setScalar(1 + rt * 9);
     ring.material.opacity = Math.max(0, 0.9 * (1 - rt / 0.7));
     ring.position.x = c.x;
+
+    // the falling glove prop
+    const hand = new THREE.Vector3();
+    bones.RightHand.getWorldPosition(hand);
+    const g = choreo.glove ? choreo.glove(t, hand) : null;
+    gloveProp.visible = !!g;
+    gloveLight.intensity = g ? 3 : 0;
+    if (g) {
+      gloveProp.position.set(...g.pos);
+      gloveProp.rotation.set(0.3, g.spin, 0.2);
+      gloveLight.position.set(...g.pos);
+      halo.material.opacity = 0.25 + 0.15 * Math.sin(t * 12);
+    }
+
+    // confetti
+    const ct = FX.confetti === undefined ? -1 : t - FX.confetti;
+    confetti.visible = ct > 0;
+    if (ct > 0) {
+      cdata.forEach((d, i) => {
+        cv.set(d.x + Math.sin(ct * 2 + d.sway) * 0.6 + c.x * 0.5, d.y0 - d.v * ct, d.z);
+        cq.setFromEuler(ce.set(ct * d.spin, ct * d.spin * 0.7, d.sway));
+        confetti.setMatrixAt(i, cm.compose(cv, cq, cs));
+      });
+      confetti.instanceMatrix.needsUpdate = true;
+    }
 
     // glint on the glove at the final pose
     const gt = t - FX.glint;

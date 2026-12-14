@@ -37,37 +37,37 @@ export function sample(ch, t) {
 // ---------------------------------------------------------------- poses
 const P = (o) => o; // readability: a pose is { Bone: [x,y,z] }, missing bones = 0
 
-const STAND = P({ LeftUpperArm: [0, 0, 5], RightUpperArm: [0, 0, -5], LeftLowerArm: [-8, 0, 0], RightLowerArm: [-8, 0, 0] });
-const LOOK = P({ ...STAND, Head: [-4, -8, 4], UpperTorso: [0, -4, 0], LeftUpperArm: [4, 0, 8], RightUpperArm: [4, 0, -8], LowerTorso: [0, 0, 2] });
-const NOD = P({ ...STAND, Head: [8, 4, 0], UpperTorso: [3, 4, 0], LeftUpperArm: [10, 0, 10], RightUpperArm: [10, 0, -10] });
-const TUCK = P({
+export const STAND = P({ LeftUpperArm: [0, 0, 5], RightUpperArm: [0, 0, -5], LeftLowerArm: [-8, 0, 0], RightLowerArm: [-8, 0, 0] });
+export const LOOK = P({ ...STAND, Head: [-4, -8, 4], UpperTorso: [0, -4, 0], LeftUpperArm: [4, 0, 8], RightUpperArm: [4, 0, -8], LowerTorso: [0, 0, 2] });
+export const NOD = P({ ...STAND, Head: [8, 4, 0], UpperTorso: [3, 4, 0], LeftUpperArm: [10, 0, 10], RightUpperArm: [10, 0, -10] });
+export const TUCK = P({
   LeftUpperArm: [-70, 0, -25], LeftLowerArm: [-95, 0, 0], RightUpperArm: [-70, 0, 25], RightLowerArm: [-95, 0, 0],
   RightUpperLeg: [-45, 0, 0], RightLowerLeg: [80, 0, 0], RightFoot: [25, 0, 0], Head: [-6, 0, 0],
 });
 // The hat-touch: right hand on the brim, left arm out, left knee popped in on its toe.
-const HAT_ARM = { RightUpperArm: [-150, 0, -18], RightLowerArm: [-62, 0, 0], RightHand: [10, 0, 0] };
-const HAT_TIP = P({
+export const HAT_ARM = { RightUpperArm: [-150, 0, -18], RightLowerArm: [-62, 0, 0], RightHand: [10, 0, 0] };
+export const HAT_TIP = P({
   ...HAT_ARM,
   LeftUpperArm: [8, 0, 42], LeftLowerArm: [-12, 0, 0], LeftHand: [0, 0, 10],
   Head: [14, -12, 0], UpperTorso: [5, -10, -3], LowerTorso: [0, 0, 5],
   LeftUpperLeg: [-16, 0, -10], LeftLowerLeg: [38, 0, 0], LeftFoot: [30, 0, 0], RightUpperLeg: [0, 0, 4],
 });
 // Moonwalk: toe leg (knee bent, heel up) + flat leg sliding back. A = left on toe.
-const mw = (toe, flat, slide, armSwing) => P({
+export const mw = (toe, flat, slide, armSwing) => P({
   [`${toe}UpperLeg`]: [-35 + slide * 6, 0, 0], [`${toe}LowerLeg`]: [85 - slide * 8, 0, 0], [`${toe}Foot`]: [-5, 0, 0],
   [`${flat}UpperLeg`]: [4 + slide * 14, 0, 0], [`${flat}Foot`]: [-4 - slide * 14, 0, 0],
   UpperTorso: [7, 0, 0], LowerTorso: [0, 0, 0], Head: [4, 0, 0],
   LeftUpperArm: [-6 + armSwing, 0, 9], LeftLowerArm: [-38, 0, 0], LeftHand: [0, 0, 8],
   RightUpperArm: [-6 - armSwing, 0, -9], RightLowerArm: [-38, 0, 0], RightHand: [0, 0, -8],
 });
-const SPIN = P({ ...TUCK, LeftUpperArm: [-30, 0, -5], RightUpperArm: [-30, 0, 5], LeftLowerArm: [-110, 0, 0], RightLowerArm: [-110, 0, 0] });
-const TOE = P({
+export const SPIN = P({ ...TUCK, LeftUpperArm: [-30, 0, -5], RightUpperArm: [-30, 0, 5], LeftLowerArm: [-110, 0, 0], RightLowerArm: [-110, 0, 0] });
+export const TOE = P({
   ...HAT_ARM,
   LeftUpperArm: [-18, 0, 38], LeftLowerArm: [-22, 0, 0], LeftHand: [0, 0, 18],
   Head: [6, -24, 2], UpperTorso: [-3, -8, 0],
   LeftUpperLeg: [0, 0, -2], RightUpperLeg: [0, 0, 2], LeftFoot: [62, 0, 0], RightFoot: [62, 0, 0],
 });
-const TOE_HOLD = P({ ...TOE, Head: [9, -30, 3], LeftUpperArm: [-22, 0, 41] });
+export const TOE_HOLD = P({ ...TOE, Head: [9, -30, 3], LeftUpperArm: [-22, 0, 41] });
 
 // [t, pose, ease into this key]
 const BODY = [
@@ -161,3 +161,13 @@ export function bakeClip(fps = 60) {
   tracks.push(new THREE.VectorKeyframeTrack('Root.position', times, p));
   return new THREE.AnimationClip('MoonwalkShort', DURATION, tracks);
 }
+
+// The 4-second sample as a choreography object (the scene accepts any object of this shape).
+export const SAMPLE = {
+  id: 'sample',
+  duration: DURATION,
+  applyPose,
+  cameraAt,
+  swapT: SWAP_T,
+  fx: { burst: FX.burst, flash: FX.flash, land: [FX.land, FX.toeStand], glint: FX.glint },
+};

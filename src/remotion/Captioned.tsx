@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  AbsoluteFill, OffthreadVideo, continueRender, delayRender, interpolate, spring, staticFile,
+  AbsoluteFill, Audio, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile,
   useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import type { Beat, Story } from './stories';
@@ -39,6 +39,17 @@ type Word = { text: string; punch: boolean; at: number };
 
 function words(beat: Beat): Word[] {
   const parts = beat.text.split(/\s+/).filter(Boolean);
+  if (beat.spread) {
+    // Narrated: each word appears when it is (roughly) said, by its share of the characters.
+    const len = (p: string) => p.replace(/\*/g, '').length + 1;
+    const total = parts.reduce((a, p) => a + len(p), 0);
+    let acc = 0;
+    return parts.map((p) => {
+      const at = beat.start + ((beat.end - beat.start) * acc) / total;
+      acc += len(p);
+      return { text: p.replace(/^\*/, ''), punch: p.startsWith('*'), at };
+    });
+  }
   // Words appear across the first 70% of the beat, so the last word is on screen a while.
   const span = (beat.end - beat.start) * 0.7;
   return parts.map((p, i) => ({
@@ -88,9 +99,27 @@ export const Captioned: React.FC<{ story: Story }> = ({ story }) => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const beat = story.beats.find((b) => t >= b.start && t < b.end);
+  // Duck the music under the voice: 35% while a line is spoken, with 0.15 s ramps.
+  const lines = story.voice?.lines ?? [];
+  const musicVolume = (f: number) => {
+    const ft = f / fps;
+    let v = 1;
+    for (const l of lines) {
+      const k = Math.min(
+        interpolate(ft, [l.start - 0.15, l.start], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) +
+        interpolate(ft, [l.end, l.end + 0.15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }), 1);
+      v = Math.min(v, 0.35 + 0.65 * k);
+    }
+    return v;
+  };
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      <OffthreadVideo src={staticFile(story.video)} />
+      <OffthreadVideo src={staticFile(story.video)} volume={musicVolume} />
+      {story.voice?.lines.map((l) => (
+        <Sequence key={l.n} from={Math.round(l.start * fps)} durationInFrames={Math.ceil((l.end - l.start + 0.5) * fps)}>
+          <Audio src={staticFile(`media/vo/${story.id}/${l.n}.${story.voice!.ext}`)} />
+        </Sequence>
+      ))}
       {/* soft dark band behind the story captions keeps them readable over bright lights */}
       <AbsoluteFill style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,.35) 0%, transparent 22%, transparent 64%, rgba(0,0,0,.42) 77%, transparent 92%)' }} />
       <Title lines={story.title} />

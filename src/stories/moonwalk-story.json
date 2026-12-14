@@ -1,0 +1,18 @@
+{
+  "id": "moonwalk-story",
+  "title": ["What if you were", "Michael Jackson?"],
+  "voiceDirection": "Young, upbeat male or female narrator, YouTube Shorts storytelling energy. Line 1 deadpan and a little sad; line 2 sudden and amazed; line 3 slow then explosive on 'everything changes'; line 4 fast and excited; line 5 hype; line 6 confident, almost whispered on 'legend'. No music or effects in the voice files.",
+  "leadIn": 0.4,
+  "gap": 0.3,
+  "tail": 1.0,
+  "voiceTimingSource": "estimated",
+  "lines": [
+    { "n": 1, "text": "You're just a *noob at a talent show... and nobody's clapping.", "start": 0.4, "end": 3.8 },
+    { "n": 2, "text": "Then a *glove falls out of the sky.", "start": 4.1, "end": 6.2 },
+    { "n": 3, "text": "You put it on... and *everything changes.", "start": 6.5, "end": 8.9 },
+    { "n": 4, "text": "Your feet start *gliding backwards. You don't even know how.", "start": 9.2, "end": 12.4 },
+    { "n": 5, "text": "The whole server *loses it.", "start": 12.7, "end": 14.3 },
+    { "n": 6, "text": "Welcome to *legend status.", "start": 14.6, "end": 16.3 }
+  ],
+  "duration": 17.3
+}
