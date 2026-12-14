@@ -122,3 +122,17 @@ npm run captions -- <id> public/media/<id>.mp4
 ```
 
 Without voice files, the same steps produce a preview timed to estimated line lengths.
+
+## Stories so far
+
+| id | length | page | video |
+|---|---|---|---|
+| `moonwalk-story` | 17 s | `story.html` | `public/media/moonwalk-story.mp4` |
+| `mj-life` | ~49 s | `mj-life.html` | `public/media/mj-life.mp4` |
+
+`mj-life` (a biography, 1958–2009) adds to the scene engine (all optional, see the top of `src/short/scene.js`):
+extra avatars (the brothers, the kid at the end), kid-size scaling (Root bone scale), per-era rim light
+colours, camera flashes (`flashes(t)`), hiding the crowd or the main avatar, and year badges in the
+Remotion captions (a `year` on a line). `scripts/story-cues.mjs` exports the choreography's moments so the
+soundtrack (`make_audio.py --cues`) lands on the same frames, including a shutter click for every flash.
+Facts used are listed in `docs/voiceover-mj-life.md`.

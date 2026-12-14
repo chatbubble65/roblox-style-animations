@@ -12,9 +12,10 @@
 //   - Build to a payoff: setup -> twist -> escalation -> punchline.
 
 import moonwalkStory from '../stories/moonwalk-story.json';
+import mjLife from '../stories/mj-life.json';
 
 export type Beat = { start: number; end: number; text: string; spread?: boolean };
-export type VoiceLine = { n: number; text: string; start: number; end: number };
+export type VoiceLine = { n: number; text: string; start: number; end: number; year?: string };
 export type Story = {
   id: string;
   title: [string, string]; // line 1 (white), line 2 (yellow)
@@ -23,6 +24,8 @@ export type Story = {
   beats: Beat[];
   // Narrated stories: one voice file per line at public/media/vo/<id>/<n>.<ext>
   voice?: { lines: VoiceLine[]; ext: string } | null;
+  // Biography stories: a year badge shown while each dated line is spoken.
+  years?: { year: string; start: number; end: number }[];
 };
 
 type NarratedJson = {
@@ -63,12 +66,15 @@ function narrated(j: NarratedJson, video: string): Story {
     seconds: j.duration,
     beats: beatsFromLines(j.lines),
     voice: j.voiceFiles ? { lines: j.lines, ext: j.voiceExt || 'mp3' } : null,
+    years: j.lines.filter((l) => l.year).map((l) => ({ year: l.year!, start: l.start - 0.1, end: l.end + 0.3 })),
   };
 }
 
 export const STORIES: Story[] = [
   // Narrated story: script + timing live in src/stories/moonwalk-story.json (shared with the 3D scene).
   narrated(moonwalkStory as NarratedJson, 'media/moonwalk-story-clean.mp4'),
+  // Biography: the life of Michael Jackson, told with blocky avatars (src/stories/mj-life.json).
+  narrated(mjLife as NarratedJson, 'media/mj-life-clean.mp4'),
   {
     id: 'moonwalk',
     title: ['What if you were', 'Michael Jackson?'],

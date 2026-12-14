@@ -153,24 +153,24 @@ def shimmer(length):
     return out
 
 
-def groove(t0, t1, gain=1.0):
+def groove(t0, t1, gain=1.0, chord=(369.99, 440.0, 554.37), bass_gain=0.55, drums=1.0):
     """Drums, bass and stabs at 120 bpm from t0 to t1 (bars aligned to t0)."""
     beat = 0.5
     nb = int((t1 - t0) / beat)
     for b in range(nb):
         tb = t0 + b * beat
-        add(kick(), tb, 0.9 * gain)
+        add(kick(), tb, 0.9 * gain * drums)
         if b % 2 == 1:
-            add(snare(), tb, 0.55 * gain)
+            add(snare(), tb, 0.55 * gain * drums)
         for h in range(2):
             add(hat(open_=(h == 1 and b % 2 == 1)), tb + h * beat / 2, 0.25 * gain, pan=0.3)
-        if b % 2 == 1:
-            add(stab([369.99, 440.0, 554.37]), tb + beat / 2, 0.2 * gain, pan=-0.2)
+        if b % 2 == 1 and chord:
+            add(stab(list(chord)), tb + beat / 2, 0.2 * gain, pan=-0.2)
     for bar in range(int((t1 - t0) / 2.0) + 1):
         for name, step in pattern:
             at = t0 + bar * 2.0 + step * beat / 4
             if at < t1:
-                add(bass(NOTE[name], 0.12), at, 0.55 * gain)
+                add(bass(NOTE[name], 0.12), at, bass_gain * gain)
 
 
 def word_time(line, word):
@@ -182,7 +182,91 @@ def word_time(line, word):
 NOTE = {"F#1": 46.25, "A1": 55.0, "B1": 61.74, "C#2": 69.3, "E2": 82.41, "F#2": 92.5}
 pattern = [("F#1", 0), ("F#2", 3), ("F#1", 4), ("A1", 6), ("B1", 7), ("F#1", 8), ("E2", 11), ("C#2", 12), ("B1", 14)]
 
-if STORY:
+def bell(freq, decay=0.9):
+    n = int(decay * 3 * SR)
+    t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * freq * t) + 0.3 * np.sin(2 * np.pi * freq * 2.01 * t)) * env(n, 0.004, decay)
+
+
+def pad(freqs, length, attack=1.0, release=1.5):
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * t + 0.3 * np.sin(2 * np.pi * 0.3 * t)) for f in freqs) / len(freqs)
+    shape = np.minimum(1, t / attack) * np.minimum(1, (length - t) / release)
+    return s * np.clip(shape, 0, 1)
+
+
+def shutter():
+    n = int(0.09 * SR)
+    a = onepole(rng.standard_normal(n), 2500, high=True) * env(n, 0.0005, 0.008)
+    b = np.zeros(n)
+    i = int(0.035 * SR)
+    b[i:] = onepole(rng.standard_normal(n - i), 1800, high=True) * env(n - i, 0.0005, 0.012) * 0.7
+    return a + b
+
+
+def on_grid(t, beat=0.5):
+    """Round up to the next beat, so the music lines up with the dancers (they move on t multiples of 0.5 s)."""
+    return np.ceil(t / beat - 1e-6) * beat
+
+
+CUES = json.load(open(sys.argv[sys.argv.index("--cues") + 1])) if "--cues" in sys.argv else None
+
+if STORY and STORY["id"] == "mj-life":
+    # The life story. All moments come from the 3D choreography (scripts/story-cues.mjs).
+    T = CUES["times"]
+    Ls = STORY["lines"]
+    WARM = (440.0, 554.37, 659.25)   # A major: the Motown years
+    melody = [880, 1108.7, 1318.5, 1108.7, 987.8, 1108.7, 880, 659.3]
+    # 1958: a little music box under one spotlight
+    add(onepole(rng.standard_normal(int(T["brothersIn"] * SR)), 300) * 0.25, 0, 0.1)
+    for k in range(int(T["brothersIn"] / 0.5)):
+        add(bell(melody[k % len(melody)], 0.5), 0.3 + k * 0.5, 0.07, pan=0.2 * ((k % 3) - 1))
+    # 1964-69: the brothers pop in, the soul groove starts and grows
+    for k in range(4):
+        add(chime(1318.5 + 220 * k) * 0.5, T["brothersIn"] + 0.12 * k, 0.25)
+    g0 = on_grid(T["grooveOn"])
+    groove(g0, on_grid(Ls[2]["start"]), 0.45, chord=WARM, drums=0.6)
+    groove(on_grid(Ls[2]["start"]), T["brothersOut"] + 0.3, 0.7, chord=WARM)
+    add(cheer(T["brothersOut"] - Ls[2]["start"]), Ls[2]["start"], 0.12)
+    add(noise_sweep(0.4, 1500, 5000, rising=False), T["groupSpin"], 0.3)
+    add(boom() * 0.6, T["groupSpin"] + 0.45, 0.5)
+    # 1982: solo, Thriller
+    for k in range(4):
+        add(chime(2093.0 - 200 * k) * 0.4, T["brothersOut"] + 0.12 * k, 0.2)
+    add(noise_sweep(0.7, 400, 7000), T["swap"] - 0.6, 0.35)
+    add(chime(), T["swap"] - 0.02, 0.6)
+    add(boom(), T["swap"] + 0.26, 0.85)
+    groove(on_grid(T["swap"] + 0.26), T["fameStart"] + 0.1, 0.9)
+    # 1983 moonwalk + King of Pop: the crowd builds and loses it
+    add(cheer(T["spin"] - T["swap"]) * np.linspace(0.2, 0.7, int((T["spin"] - T["swap"]) * SR)), T["swap"] + 0.3, 0.25)
+    add(noise_sweep(0.4, 1500, 5000, rising=False), T["spin"], 0.3)
+    add(boom() * 0.6, T["toe"], 0.6)
+    add(cheer(T["fameStart"] - T["spin"] + 0.4), T["spin"], 0.32)
+    add(boom(), T["legend"] + 0.25, 0.7)
+    # 2005: the music cuts out; low drone, murmuring, a shutter click for every flash
+    hard = T["notGuilty"] - T["fameStart"]
+    add(pad((55.0, 82.41, 87.31), hard + 0.6, 0.6, 0.8), T["fameStart"], 0.35)
+    add(onepole(onepole(rng.standard_normal(int(hard * SR)), 900), 150, high=True), T["fameStart"], 0.18)
+    for ft, slot in CUES["flashes"]:
+        add(shutter(), ft, 0.22, pan=(slot % 7 - 3) / 4)
+    # not guilty: relief
+    add(pad((220.0, 277.18, 329.63, 440.0), 2.6, 0.5, 1.4), T["notGuilty"], 0.22)
+    # 2009: rehearsal in an empty arena, just a kick and hats
+    groove(on_grid(T["rehearse"]), T["lightsOut"] + 0.2, 0.4, chord=None, bass_gain=0.3)
+    # the end of his life: silence, a soft low tone, one bell in the light
+    add(pad((110.0, 164.81), T["camDown"] + 1.5 - T["lightsOut"], 1.2, 1.8), T["lightsOut"], 0.16)
+    add(bell(1760.0, 1.6), T["hide"], 0.1)
+    # legacy: warm pad, the music box returns, then the kid's groove
+    add(pad((220.0, 277.18, 329.63, 493.88), DUR - T["kidIn"], 2.0, 1.2), T["kidIn"], 0.2)
+    for k in range(int((T["kidMw"] - T["kidIn"]) / 0.5)):
+        add(bell(melody[k % len(melody)], 0.5), T["kidIn"] + 0.3 + k * 0.5, 0.06)
+    add(chime(2093.0) * 0.7, T["kidPick"], 0.45)
+    groove(on_grid(T["kidMw"]), DUR - 0.2, 0.6, chord=WARM)
+    add(cheer(DUR - T["kidMw"]) * np.linspace(0.1, 0.5, int((DUR - T["kidMw"]) * SR)), T["kidMw"], 0.25)
+    add(boom() * 0.4, T["confetti"], 0.4)
+    add(chime(2349.0), T["confetti"] + 0.1, 0.35)
+elif STORY:
     # Same moments as src/short/stories/moonwalk-story.js (keep these formulas in step).
     Ls = STORY["lines"]
     swap = word_time(Ls[2], "everything")
@@ -237,7 +321,7 @@ else:
 mix = np.stack([L, R], axis=1)
 mix = np.tanh(mix * 1.3)
 mix /= np.max(np.abs(mix)) / 0.89
-fade = int((0.6 if STORY else 0.04) * SR)
+fade = int(((1.2 if STORY["id"] == "mj-life" else 0.6) if STORY else 0.04) * SR)
 mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
 mix[:int(0.003 * SR)] *= np.linspace(0, 1, int(0.003 * SR))[:, None]
 

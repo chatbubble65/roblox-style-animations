@@ -2,9 +2,10 @@ import '@fontsource/luckiest-guy/400.css';
 import { createShort } from './scene.js';
 import { EASE, SAMPLE } from './choreo.js';
 import { MOONWALK_STORY } from './stories/moonwalk-story.js';
+import { MJ_LIFE } from './stories/mj-life.js';
 
 // ?story=<id> picks the choreography; the 4-second sample is the default.
-const CHOREOS = { sample: SAMPLE, 'moonwalk-story': MOONWALK_STORY };
+const CHOREOS = { sample: SAMPLE, 'moonwalk-story': MOONWALK_STORY, 'mj-life': MJ_LIFE };
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');

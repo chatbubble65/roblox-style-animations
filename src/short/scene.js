@@ -5,7 +5,13 @@
 //   duration, applyPose(bones,t), cameraAt(camera,t), swapT (outfit change time),
 //   fx: { burst, land: [times], glint, confetti? }
 //   optional: stage(t) 0..1 light level, hype(t) 0..1 crowd excitement,
-//             glove(t, handPos) -> null | { pos: [x,y,z], spin }
+//             glove(t, handPos, extraHand(i)) -> null | { pos: [x,y,z], spin, scale?, light? }
+//             outfit(t) -> 'default' | 'star'   (instead of swapT)
+//             visible(t) -> bool                (main avatar shown?)
+//             crowd(t) -> bool                  (audience shown?)
+//             rim(t) -> [colorL, colorR]        (rim light colours, any THREE.Color input)
+//             flashes(t) -> [slot, ...]         (camera flashes going off this frame, slots 0..FLASH_SLOTS-1)
+//             extras: [{ tint: { Shirt, Pants }, applyPose(bones,t), visible(t) }]  extra avatars
 import * as THREE from 'three';
 import { loadEmbeddedGltf } from '../load-gltf.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -13,6 +19,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { BONES, SAMPLE } from './choreo.js';
+import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+
+export const FLASH_SLOTS = 40;
 
 // Deterministic pseudo-random numbers.
 function rng(seed) {
@@ -276,6 +285,21 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
   confetti.frustumCulled = false;
   confetti.visible = false;
   scene.add(confetti);
+
+  // Camera flashes (paparazzi): fixed slots in the pit and at the stage sides.
+  const fr = rng(321);
+  const flashes = Array.from({ length: FLASH_SLOTS }, (_, i) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: '#ffffff' }));
+    const side = i % 4 === 3;
+    sp.position.set(side ? (fr() < 0.5 ? -10 : 8) + fr() * 2 : -12 + fr() * 22, side ? 1 + fr() * 4 : 0.2 + fr() * 2.2, side ? -2 + fr() * 6 : 6.6 + fr() * 2.4);
+    sp.scale.setScalar(1.4 + fr() * 0.8);
+    sp.visible = false;
+    scene.add(sp);
+    return sp;
+  });
+  const flashLight = new THREE.PointLight('#ffffff', 0, 40, 1.5);
+  flashLight.position.set(0, 4, 9);
+  scene.add(flashLight);
   const cm = new THREE.Matrix4(), cq = new THREE.Quaternion(), ce = new THREE.Euler(), cv = new THREE.Vector3(), cs = new THREE.Vector3(1, 1, 1);
 
   // ---------------- post-processing
@@ -295,6 +319,7 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
 
   // ---------------- avatar
   let bones, avatar, outfitDefault, outfitStar, sequinMats = [];
+  let extras = [];
   const ready = new Promise((resolve, reject) => {
     loadEmbeddedGltf('./models/star.gltf.json').then((gltf) => {
       avatar = gltf.scene;
@@ -322,6 +347,19 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
       key.target = bones.Root;
       rimL.target = bones.Root;
       rimR.target = bones.Root;
+      // Extra avatars (e.g. bandmates): skinned clones with their own materials and tint.
+      extras = (choreo.extras || []).map((cfg) => {
+        const o = cloneSkinned(avatar);
+        o.traverse((m) => {
+          if (!m.isMesh) return;
+          m.material = m.material.clone();
+          const tint = cfg.tint && cfg.tint[m.material.name];
+          if (tint) m.material.color.set(tint);
+        });
+        o.getObjectByName('OutfitStar').visible = false;
+        scene.add(o);
+        return { o, cfg, bones: Object.fromEntries(BONES.map((b) => [b, o.getObjectByName(b)])) };
+      });
       precomputeContacts(avatar);
       resolve();
     }).catch(reject);
@@ -353,9 +391,24 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
     if (!bones) return;
     applyPose(bones, t);
     cameraAt(camera, t);
-    outfitStar.visible = t >= SWAP_T;
-    outfitDefault.visible = t < SWAP_T;
+    const starOn = choreo.outfit ? choreo.outfit(t) === 'star' : t >= SWAP_T;
+    outfitStar.visible = starOn;
+    outfitDefault.visible = !starOn;
+    avatar.visible = choreo.visible ? choreo.visible(t) : true;
     avatar.updateMatrixWorld(true);
+    for (const x of extras) {
+      x.o.visible = x.cfg.visible(t);
+      if (x.o.visible) { x.cfg.applyPose(x.bones, t); x.o.updateMatrixWorld(true); }
+    }
+    crowd.visible = choreo.crowd ? choreo.crowd(t) : true;
+    if (choreo.rim) {
+      const [cl, cr2] = choreo.rim(t);
+      rimL.color.set(cl);
+      rimR.color.set(cr2);
+    }
+    const on = new Set(choreo.flashes ? choreo.flashes(t) : []);
+    flashes.forEach((sp, i) => (sp.visible = on.has(i)));
+    flashLight.intensity = Math.min(3, on.size) * 45;
     const lvl = stageAt(t), hype = hypeAt(t);
     const dim = lvl * lvl; // perceptual: colours are linear, so square the level for emissive props
     rimL.intensity = rimR.intensity = 500 * lvl;
@@ -423,14 +476,17 @@ export function createShort(container, { pixelRatio = Math.min(devicePixelRatio,
     // the falling glove prop
     const hand = new THREE.Vector3();
     bones.RightHand.getWorldPosition(hand);
-    const g = choreo.glove ? choreo.glove(t, hand) : null;
+    const extraHand = (i) => extras[i].bones.RightHand.getWorldPosition(new THREE.Vector3());
+    const g = choreo.glove ? choreo.glove(t, hand, extraHand) : null;
     gloveProp.visible = !!g;
-    gloveLight.intensity = g ? 3 : 0;
+    gloveLight.intensity = g ? (g.light ?? 3) : 0;
     if (g) {
+      gloveProp.scale.setScalar(g.scale ?? 1);
       gloveProp.position.set(...g.pos);
       gloveProp.rotation.set(0.3, g.spin, 0.2);
       gloveLight.position.set(...g.pos);
-      halo.material.opacity = 0.25 + 0.15 * Math.sin(t * 12);
+      halo.material.opacity = (0.25 + 0.15 * Math.sin(t * 12)) * (g.glow ?? 1);
+      gloveMat.emissiveIntensity = 0.12 * (g.glow ?? 1);
     }
 
     // confetti

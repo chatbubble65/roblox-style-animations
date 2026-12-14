@@ -93,12 +93,28 @@ const BeatCaption: React.FC<{ beat: Beat }> = ({ beat }) => {
   );
 };
 
+// ---------------------------------------------------------------- year badge (biography stories)
+const YearBadge: React.FC<{ year: string; start: number }> = ({ year, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame: frame - Math.round(start * fps), fps, config: { damping: 11, stiffness: 260 }, from: 0, to: 1 });
+  return (
+    <div style={{ position: 'absolute', top: 360, width: '100%', display: 'flex', justifyContent: 'center' }}>
+      <div style={{
+        fontFamily: FONT, fontSize: 76, lineHeight: 1, padding: '18px 34px 8px', color: '#111', background: YELLOW,
+        borderRadius: 22, border: '7px solid #000', boxShadow: '0 8px 0 #000', transform: `scale(${pop}) rotate(-3deg)`,
+      }}>{year}</div>
+    </div>
+  );
+};
+
 // ---------------------------------------------------------------- the composition
 export const Captioned: React.FC<{ story: Story }> = ({ story }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const beat = story.beats.find((b) => t >= b.start && t < b.end);
+  const yearLine = (story.years ?? []).find((y) => t >= y.start && t < y.end);
   // Duck the music under the voice: 35% while a line is spoken, with 0.15 s ramps.
   const lines = story.voice?.lines ?? [];
   const musicVolume = (f: number) => {
@@ -123,6 +139,7 @@ export const Captioned: React.FC<{ story: Story }> = ({ story }) => {
       {/* soft dark band behind the story captions keeps them readable over bright lights */}
       <AbsoluteFill style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,.35) 0%, transparent 22%, transparent 64%, rgba(0,0,0,.42) 77%, transparent 92%)' }} />
       <Title lines={story.title} />
+      {yearLine && <YearBadge key={yearLine.year} year={yearLine.year} start={yearLine.start} />}
       {beat && <BeatCaption key={beat.start} beat={beat} />}
     </AbsoluteFill>
   );

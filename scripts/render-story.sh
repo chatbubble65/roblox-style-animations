@@ -8,7 +8,9 @@ ID="$1"
 JSON="src/stories/$ID.json"
 SECONDS_LEN=$(node -e "console.log(require('./$JSON').duration)")
 npx vite build >/dev/null
-.venv/bin/python -I scripts/make_audio.py "public/media/$ID-music.wav" --story "$JSON"
+mkdir -p shots
+node scripts/story-cues.mjs "$ID" "shots/$ID-cues.json"
+.venv/bin/python -I scripts/make_audio.py "public/media/$ID-music.wav" --story "$JSON" --cues "shots/$ID-cues.json"
 rm -rf "shots/$ID"
 STORY="$ID" SECONDS="$SECONDS_LEN" NOCAP=1 NODE_PATH="$(npm root -g)" node scripts/frames.mjs "shots/$ID" 30 2
 ffmpeg -loglevel error -y -framerate 30 -i "shots/$ID/%04d.png" -i "public/media/$ID-music.wav" \
