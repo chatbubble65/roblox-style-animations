@@ -4,7 +4,7 @@
     "The life of",
     "Michael Jackson"
   ],
-  "voiceDirection": "Energetic, friendly short-form storyteller (ElevenLabs library voice 'Liam - Friendly US Storyteller', eleven_v4 with delivery tags; see docs/voiceover-mj-life.md). Line 1 is a hook; 3-6 build excitement; 7 serious, relief on 'not guilty'; 8 hopeful; 9 soft and respectful; 10 warm; 11 a playful question to the viewer plus a call to comment. Do not imitate Michael Jackson's voice. No music or effects in the voice files.",
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags; see docs/voiceover-mj-life.md). Line 1 is a hook; 3-6 build excitement; 7 serious, relief on 'not guilty'; 8 hopeful; 9 soft and respectful; 10 warm; 11 a playful question to the viewer plus a call to comment. Do not imitate Michael Jackson's voice. No music or effects in the voice files.",
   "leadIn": 0.4,
   "gap": 0.2,
   "tail": 1.6,
@@ -15,76 +15,76 @@
       "year": "1958",
       "text": "This kid becomes the biggest star on Earth. Gary, Indiana, *1958... the eighth of ten kids.",
       "start": 0.4,
-      "end": 6.566
+      "end": 6.526
     },
     {
       "n": 2,
       "year": "1964",
       "text": "By age *six, he's already singing lead with his brothers.",
-      "start": 6.766,
-      "end": 9.753
+      "start": 6.726,
+      "end": 9.581
     },
     {
       "n": 3,
       "year": "1969",
       "text": "The *Jackson *5 sign to Motown... and their first four singles? All number one.",
-      "start": 9.953,
-      "end": 14.156
+      "start": 9.781,
+      "end": 14.032
     },
     {
       "n": 4,
       "year": "1982",
       "text": "Then he goes solo. And *Thriller? The best-selling album of all time.",
-      "start": 14.356,
-      "end": 18.339
+      "start": 14.232,
+      "end": 18.257
     },
     {
       "n": 5,
       "year": "1983",
       "text": "Live on TV, he glides backwards... the *moonwalk. The world loses its mind.",
-      "start": 18.539,
-      "end": 23.856
+      "start": 18.457,
+      "end": 23.736
     },
     {
       "n": 6,
       "text": "The *King of *Pop. Sold-out stadiums all over the world.",
-      "start": 24.056,
-      "end": 27.409
+      "start": 23.936,
+      "end": 27.139
     },
     {
       "n": 7,
       "year": "2005",
       "text": "But fame gets heavy. *Cameras everywhere. Rumors. A trial... and the verdict? Not guilty.",
-      "start": 27.609,
-      "end": 33.295
+      "start": 27.339,
+      "end": 32.974
     },
     {
       "n": 8,
       "year": "2009",
       "text": "Now he's rehearsing a massive *comeback: fifty shows in London.",
-      "start": 33.495,
-      "end": 37.003
+      "start": 33.174,
+      "end": 36.653
     },
     {
       "n": 9,
       "text": "Weeks before opening night... his heart stops. He was just fifty.",
-      "start": 37.203,
-      "end": 40.809
+      "start": 36.853,
+      "end": 40.831
     },
     {
       "n": 10,
       "text": "But the music never stopped. And somewhere, right now, a kid is still learning to *moonwalk.",
-      "start": 41.009,
-      "end": 45.946
+      "start": 41.031,
+      "end": 45.819
     },
     {
       "n": 11,
       "text": "So... what would *YOU do if you found the *glove? Tell me in the comments!",
-      "start": 46.146,
-      "end": 50.111
+      "start": 46.019,
+      "end": 50.065
     }
   ],
-  "duration": 51.711,
+  "duration": 51.665,
   "voiceFiles": true,
   "voiceExt": "wav"
 }

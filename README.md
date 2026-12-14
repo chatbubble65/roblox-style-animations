@@ -139,4 +139,4 @@ Facts used are listed in `docs/voiceover-mj-life.md`.
 
 Voice files from a TTS service usually need tidying before `sync-vo`: `scripts/tidy_vo.py <dir> [max_pause] [tempo]`
 trims silence, caps pauses and can speed speech up (pitch kept) to hit a length target; the originals stay in `<dir>/raw/`.
-`mj-life` used `tidy_vo.py public/media/vo/mj-life 0.3 1.18` (ElevenLabs `eleven_v4`, library voice "Liam – Friendly US Storyteller"). The silence threshold is relative to each file's peak, so softly delivered lines keep their words.
+`mj-life` used `tidy_vo.py public/media/vo/mj-life 0.3 1.15` (ElevenLabs `eleven_v4`, the user's own "roblox" voice). The silence threshold is relative to each file's peak, so softly delivered lines keep their words.

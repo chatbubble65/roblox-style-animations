@@ -1,11 +1,11 @@
 # Voiceover sheet: "The life of Michael Jackson" (about 52 s)
 
 Generated with **ElevenLabs** (Claude's ElevenLabs connector, `creative_generate_speech`), model `eleven_v4`,
-library voice **"Liam – Friendly US Storyteller"** (`VWoZS7XxvCTNUPpiPuUJ`), one take per line.
+the user's own voice **"roblox"** (`gUn5ZSlbTzFKXYRl1IEb`, made in their ElevenLabs account), one take per line.
 Saved as `public/media/vo/mj-life/raw/1.wav` … `11.wav` (converted from the mp3s), then tidied with
-`tidy_vo.py public/media/vo/mj-life 0.3 1.18`. Voice only: no music or effects. Same voice for every line.
+`tidy_vo.py public/media/vo/mj-life 0.3 1.15`. Voice only: no music or effects. Same voice for every line.
 
-**Do not clone or imitate Michael Jackson's voice**: a stock narrator voice only.
+**Do not clone or imitate Michael Jackson's voice.**
 
 The bracketed tags are `eleven_v4` delivery directions; they are sent to ElevenLabs but are not spoken and
 are not part of the caption text in `src/stories/mj-life.json`.
