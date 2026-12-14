@@ -128,7 +128,7 @@ Without voice files, the same steps produce a preview timed to estimated line le
 | id | length | page | video |
 |---|---|---|---|
 | `moonwalk-story` | 17 s | `story.html` | `public/media/moonwalk-story.mp4` |
-| `mj-life` | ~49 s | `mj-life.html` | `public/media/mj-life.mp4` |
+| `mj-life` | 50 s (Higgsfield voice) | `mj-life.html` | `public/media/mj-life.mp4` |
 
 `mj-life` (a biography, 1958–2009) adds to the scene engine (all optional, see the top of `src/short/scene.js`):
 extra avatars (the brothers, the kid at the end), kid-size scaling (Root bone scale), per-era rim light
@@ -136,3 +136,7 @@ colours, camera flashes (`flashes(t)`), hiding the crowd or the main avatar, and
 Remotion captions (a `year` on a line). `scripts/story-cues.mjs` exports the choreography's moments so the
 soundtrack (`make_audio.py --cues`) lands on the same frames, including a shutter click for every flash.
 Facts used are listed in `docs/voiceover-mj-life.md`.
+
+Voice files from a TTS service usually need tidying before `sync-vo`: `scripts/tidy_vo.py <dir> [max_pause] [tempo]`
+trims silence, caps pauses and can speed speech up (pitch kept) to hit a length target; the originals stay in `<dir>/raw/`.
+`mj-life` used `tidy_vo.py public/media/vo/mj-life 0.25 1.2` (Higgsfield `seed_audio`, preset voice "Desmond").
