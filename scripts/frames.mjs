@@ -1,6 +1,7 @@
 // Capture frames of the short from the built site (dist/).
 // node scripts/frames.mjs <outDir> <fps> [dpr] [t1 t2 ...]
 // With explicit times only those frames are captured (handy for checks).
+// NOCAP=1 renders without the caption (clean plate for Remotion).
 import { createRequire } from 'module';
 import fs from 'fs';
 import { preview } from 'vite';
@@ -14,7 +15,7 @@ const page = await browser.newPage({ viewport: { width: 540, height: 960 }, devi
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-await page.goto(`http://localhost:4190/short.html?render&dpr=${dpr}`);
+await page.goto(`http://localhost:4190/short.html?render&dpr=${dpr}${process.env.NOCAP ? '&nocap' : ''}`);
 await page.waitForFunction(() => window.shortReady, null, { timeout: 60000 });
 await page.evaluate(() => document.fonts.ready);
 const list = times.length ? times.map(Number) : Array.from({ length: 4 * Number(fps) }, (_, i) => i / Number(fps));

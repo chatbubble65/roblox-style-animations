@@ -7,6 +7,8 @@ const stage = $('stage');
 const params = new URLSearchParams(location.search);
 const RENDER = params.has('render'); // used by scripts/render-short.mjs
 if (RENDER) document.body.classList.add('render');
+// ?nocap renders a clean plate (no caption) for Remotion to caption.
+if (params.has('nocap')) document.getElementById('cap').style.visibility = 'hidden';
 
 // The rendered video never depends on the live 3D scene: if WebGL or the model
 // fails, the video player still works and only the Live 3D button is disabled.

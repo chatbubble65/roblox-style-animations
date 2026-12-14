@@ -64,3 +64,30 @@ Shot list (seconds): 0–0.4 intro and caption pop · 0.4–0.8 spin, sparkle bu
 
 To make a new short: copy `choreo.js`, change the poses, keyframe times and camera keys,
 then change the caption in `short.html` and run `npm run render:short`.
+
+---
+
+# Story captions with Remotion
+
+The 3D scene is rendered clean (no text), then Remotion adds the hook title and the
+story captions, which pop in word by word with the spoken word highlighted.
+
+```
+src/remotion/stories.ts      the scripts: title + timed story beats per video (edit this)
+src/remotion/Captioned.tsx   caption look: title, word-by-word pop, punch words, readability band
+src/remotion/index.tsx       one Remotion composition per story
+remotion.config.ts           render settings (uses the machine's headless Chrome here)
+scripts/render-clean.sh      3D render without captions -> public/media/moonwalk-clean.mp4
+```
+
+```bash
+npm run render:clean                                   # clean 3D plate
+npm run captions -- moonwalk public/media/moonwalk.mp4 # captioned final video
+npm run captions:studio                                # Remotion's live editor, on your own computer
+```
+
+In a beat's text, `*word` makes a punch word (bigger, pink, then yellow when said).
+Keep beats to 2–5 words and change them when the picture changes.
+
+Remotion is free for individuals and small companies (3 people or fewer); larger companies need
+a company licence. See https://www.remotion.dev/license.
