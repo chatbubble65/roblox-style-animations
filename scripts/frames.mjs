@@ -10,14 +10,15 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const [outDir = 'frames', fps = '30', dpr = '2', ...times] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
-const server = await preview({ preview: { port: 4190 } });
+const PORT = Number(process.env.PORT || 4190);
+const server = await preview({ build: { outDir: process.env.DIST || 'dist' }, preview: { port: PORT, strictPort: true } });
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: Number(dpr) });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 const story = process.env.STORY ? `&story=${encodeURIComponent(process.env.STORY)}` : '';
-await page.goto(`http://localhost:4190/short.html?render&dpr=${dpr}${process.env.NOCAP ? '&nocap' : ''}${story}`);
+await page.goto(`http://localhost:${PORT}/short.html?render&dpr=${dpr}${process.env.NOCAP ? '&nocap' : ''}${story}`);
 await page.waitForFunction(() => window.shortReady, null, { timeout: 60000 });
 await page.evaluate(() => document.fonts.ready);
 const seconds = Number(process.env.SECONDS || 4);

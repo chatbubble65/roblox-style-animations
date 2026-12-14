@@ -1,0 +1,105 @@
+{
+  "id": "jackie-chan",
+  "title": [
+    "The life of",
+    "Jackie Chan"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "He's broken almost *every *bone in his body... for the movies.",
+      "prompt": "[excited] He's broken almost every bone in his body... for the movies.",
+      "start": 0.4,
+      "end": 3.962
+    },
+    {
+      "n": 2,
+      "year": "1954",
+      "text": "His parents are so poor, they almost *sell him to the doctor.",
+      "prompt": "[storytelling] His parents are so poor, they almost sell him to the doctor.",
+      "start": 4.362,
+      "end": 7.921
+    },
+    {
+      "n": 3,
+      "year": "1961",
+      "text": "At seven, he's sent to an *opera *school. Training from dawn to midnight.",
+      "prompt": "[serious] At seven, he's sent to an opera school. Training from dawn to midnight.",
+      "start": 8.321,
+      "end": 12.621
+    },
+    {
+      "n": 4,
+      "text": "He becomes a *stuntman... even getting hit by *Bruce *Lee.",
+      "prompt": "[excited] He becomes a stuntman... even getting hit by Bruce Lee!",
+      "start": 13.021,
+      "end": 16.194
+    },
+    {
+      "n": 5,
+      "text": "He jumps off a *clock *tower... and slides down a pole covered in *lights.",
+      "prompt": "[excited] He jumps off a clock tower... and slides down a pole covered in lights!",
+      "start": 16.594,
+      "end": 20.487
+    },
+    {
+      "n": 6,
+      "year": "1986",
+      "text": "Then a stunt goes wrong. He falls from a tree and *cracks his *skull.",
+      "prompt": "[serious] Then a stunt goes wrong. He falls from a tree and cracks his skull.",
+      "start": 20.887,
+      "end": 24.759
+    },
+    {
+      "n": 7,
+      "text": "His nose, his ankle, his fingers, his *back... all broken.",
+      "prompt": "[serious] His nose, his ankle, his fingers, his back... all broken.",
+      "start": 25.159,
+      "end": 29.817
+    },
+    {
+      "n": 8,
+      "text": "No insurance will cover him... so he trains his own *stunt *team.",
+      "prompt": "[proudly] No insurance will cover him... so he trains his own stunt team.",
+      "start": 30.217,
+      "end": 33.94
+    },
+    {
+      "n": 9,
+      "year": "1998",
+      "text": "Then *Rush *Hour makes him a Hollywood star.",
+      "prompt": "[excited] Then Rush Hour makes him a Hollywood star!",
+      "start": 34.34,
+      "end": 36.857
+    },
+    {
+      "n": 10,
+      "year": "2016",
+      "text": "And he finally wins an *honorary *Oscar.",
+      "prompt": "[proudly] And he finally wins an honorary Oscar.",
+      "start": 37.257,
+      "end": 39.861
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if you had to do your own stunts? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if you had to do your own stunts? [excited] Tell me in the comments!",
+      "start": 40.261,
+      "end": 45.147
+    }
+  ],
+  "duration": 46.747,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

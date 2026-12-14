@@ -1,0 +1,108 @@
+{
+  "id": "mike-tyson",
+  "title": [
+    "The life of",
+    "Mike Tyson"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "Arrested *38 times by 13... then the *youngest heavyweight champ ever.",
+      "prompt": "[excited] Arrested thirty-eight times by thirteen... then the youngest heavyweight champ ever.",
+      "start": 0.4,
+      "end": 5.334
+    },
+    {
+      "n": 2,
+      "year": "1966",
+      "text": "In Brooklyn, he's *bullied... until he starts fighting back.",
+      "prompt": "[serious] In Brooklyn, he's bullied... until he starts fighting back.",
+      "start": 5.734,
+      "end": 9.653
+    },
+    {
+      "n": 3,
+      "year": "1979",
+      "text": "By 13, he's been arrested *38 *times.",
+      "prompt": "[serious] By thirteen, he's been arrested thirty-eight times.",
+      "start": 10.053,
+      "end": 13.279
+    },
+    {
+      "n": 4,
+      "text": "In juvenile detention, a counselor teaches him to *box.",
+      "prompt": "[hopeful] In juvenile detention, a counselor teaches him to box.",
+      "start": 13.679,
+      "end": 16.879
+    },
+    {
+      "n": 5,
+      "year": "1980",
+      "text": "Then trainer *Cus *D'Amato takes him in, and becomes like a father.",
+      "prompt": "[warmly] Then trainer Cus D'Amato takes him in, and becomes like a father.",
+      "start": 17.279,
+      "end": 20.901
+    },
+    {
+      "n": 6,
+      "year": "1985",
+      "text": "But Cus *dies before Mike wins a title.",
+      "prompt": "[softly] But Cus dies before Mike wins a title.",
+      "start": 21.301,
+      "end": 23.749
+    },
+    {
+      "n": 7,
+      "year": "1986",
+      "text": "At *20, Mike knocks out the champ... the *youngest *heavyweight *champion ever.",
+      "prompt": "[excited] At twenty, Mike knocks out the champ... the youngest heavyweight champion ever!",
+      "start": 24.149,
+      "end": 28.563
+    },
+    {
+      "n": 8,
+      "year": "1990",
+      "text": "Then it all falls apart: a shocking *loss... and *prison.",
+      "prompt": "[serious] Then it all falls apart: a shocking loss... and prison.",
+      "start": 28.963,
+      "end": 32.867
+    },
+    {
+      "n": 9,
+      "year": "1997",
+      "text": "He bites an ear, goes *broke, and loses *everything.",
+      "prompt": "[serious] He bites an ear, goes broke, and loses everything.",
+      "start": 33.267,
+      "end": 36.726
+    },
+    {
+      "n": 10,
+      "year": "2024",
+      "text": "But he rebuilds... and at *58, he steps back into the ring.",
+      "prompt": "[proudly] But he rebuilds... and at fifty-eight, he steps back into the ring.",
+      "start": 37.126,
+      "end": 41.094
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if you lost everything? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if you lost everything? [excited] Tell me in the comments!",
+      "start": 41.494,
+      "end": 46.12
+    }
+  ],
+  "duration": 47.72,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

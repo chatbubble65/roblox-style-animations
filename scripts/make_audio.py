@@ -188,6 +188,14 @@ def bell(freq, decay=0.9):
     return (np.sin(2 * np.pi * freq * t) + 0.3 * np.sin(2 * np.pi * freq * 2.01 * t)) * env(n, 0.004, decay)
 
 
+def mix(*parts):
+    n = max(len(x) for x in parts)
+    out = np.zeros(n)
+    for x in parts:
+        out[: len(x)] += x
+    return out
+
+
 def pad(freqs, length, attack=1.0, release=1.5):
     n = int(length * SR)
     t = np.arange(n) / SR
@@ -211,6 +219,194 @@ def on_grid(t, beat=0.5):
 
 
 CUES = json.load(open(sys.argv[sys.argv.index("--cues") + 1])) if "--cues" in sys.argv else None
+
+def lp_fft(x, fc, high=False):
+    """One-pole-like filter in the frequency domain (fast for long noise beds)."""
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    H = 1 / (1 + 1j * f / fc)
+    return np.fft.irfft(X * ((1 - H) if high else H), len(x))
+
+
+def organ(freqs, length, attack=0.05, release=0.3):
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * t) + 0.5 * np.sin(4 * np.pi * f * t) + 0.25 * np.sin(6 * np.pi * f * t) for f in freqs) / len(freqs)
+    s *= 1 + 0.15 * np.sin(2 * np.pi * 6 * t)
+    return s * np.clip(np.minimum(t / attack, (length - t) / release), 0, 1)
+
+
+def pluck(freq, decay=0.35):
+    n = int(decay * 3 * SR)
+    t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(4 * np.pi * freq * t) + 0.15 * np.sin(6 * np.pi * freq * t)) * env(n, 0.002, decay)
+
+
+C_MAJ = (261.63, 329.63, 392.0)
+F_MAJ = (349.23, 440.0, 523.25)
+G_MAJ = (392.0, 493.88, 587.33)
+A_MIN = (220.0, 261.63, 329.63)
+PROG_MAJ = [C_MAJ, G_MAJ, A_MIN, F_MAJ]
+PROG_MIN = [A_MIN, F_MAJ, C_MAJ, G_MAJ]
+BASS_ROOT = {C_MAJ: 65.41, G_MAJ: 49.0, A_MIN: 55.0, F_MAJ: 43.65}
+MEL_MAJ = [1046.5, 1318.5, 1568.0, 1318.5, 1174.7, 1318.5, 1046.5, 784.0]
+MEL_MIN = [880.0, 1046.5, 1318.5, 1046.5, 987.8, 880.0, 659.3, 783.99]
+
+
+def bio_segment(t0, t1, mood):
+    """Render one stretch of music in a mood (bars of 2 s at 120 bpm, aligned to t0)."""
+    length = t1 - t0
+    if length <= 0.05 or mood == "silent":
+        return
+    seg = np.zeros(int(length * SR) + SR * 3)
+    segR = np.zeros_like(seg)
+
+    def put(sig, at, gain=1.0, pan=0.0):
+        i = int(at * SR)
+        if i >= len(seg) or at < 0:
+            return
+        sig = sig[: len(seg) - i]
+        seg[i:i + len(sig)] += sig * gain * (1 - max(pan, 0))
+        segR[i:i + len(sig)] += sig * gain * (1 + min(pan, 0))
+
+    bars = int(np.ceil(length / 2.0))
+    minor = mood in ("sad", "tense", "fight")
+    prog = PROG_MIN if minor else PROG_MAJ
+    mel = MEL_MIN if minor else MEL_MAJ
+    for b in range(bars):
+        ch = prog[b % 4]
+        tb = b * 2.0
+        if mood in ("sad", "hope", "warm", "epic", "happy", "soul", "triumph"):
+            put(pad(ch if mood != "soul" else (ch[0] / 2, ch[1] / 2, ch[2] / 2), 2.4, 0.5, 0.6), tb, {"sad": 0.3, "hope": 0.22, "warm": 0.26, "epic": 0.25, "happy": 0.14, "soul": 0.12, "triumph": 0.25}[mood])
+        if mood == "sad":
+            for k in range(2):
+                put(bell(mel[(b * 2 + k) % 8] / 2, 1.2), tb + k * 1.0 + 0.1, 0.05, pan=0.3 * (k - 0.5))
+            put(pad((55.0, 82.41), 2.4, 0.5, 0.6), tb, 0.18)
+        if mood in ("hope", "warm"):
+            step = 0.5 if mood == "hope" else 1.0
+            for k in range(int(2 / step)):
+                put(bell(mel[(b * 4 + k) % 8], 0.5), tb + k * step + 0.05, 0.05, pan=0.25 * ((k % 3) - 1))
+        if mood in ("happy", "epic", "action", "soul", "fight", "triumph"):
+            drums = {"happy": 0.55, "epic": 1.0, "action": 0.95, "soul": 0.7, "fight": 1.0, "triumph": 1.0}[mood]
+            for k in range(4):
+                at = tb + k * 0.5
+                put(kick(), at, 0.8 * drums)
+                if k % 2 == 1:
+                    put(snare(), at, 0.5 * drums)
+                put(hat(), at, 0.18 * drums, pan=0.3)
+                put(hat(open_=(k % 2 == 1)), at + 0.25, 0.2 * drums, pan=0.3)
+                root = BASS_ROOT[ch]
+                put(bass(root, 0.2), at, 0.5)
+                if mood in ("action", "fight"):
+                    put(bass(root, 0.12), at + 0.25, 0.35)
+                    put(bass(root * 2, 0.1), at + 0.375, 0.25)
+            if mood in ("happy", "epic", "triumph"):
+                for k in (1, 3):
+                    put(stab(list(ch)), tb + k * 0.5 + 0.25, 0.16, pan=-0.2)
+            if mood == "soul":
+                put(organ(ch, 1.9), tb, 0.12, pan=-0.15)
+                for k in (1, 3):
+                    put(pluck(ch[2] * 2, 0.25), tb + k * 0.5 + 0.25, 0.06, pan=0.3)
+            if mood == "action":
+                put(stab([ch[0] * 2, ch[2] * 2]), tb + 1.75, 0.18)
+            if mood == "triumph":
+                put(organ((ch[0], ch[1] * 2), 1.0, 0.02, 0.4), tb, 0.08)
+        if mood in ("tense", "fight"):
+            put(pad((55.0, 58.27), 2.4, 0.3, 0.5), tb, 0.22)
+            for k in range(4 if mood == "tense" else 0):
+                put(kick() * 0.7, tb + k * 0.5, 0.5)
+            n = int(2.0 * SR)
+            trem = lp_fft(rng.standard_normal(n), 4000, high=False) * (0.5 + 0.5 * np.sin(2 * np.pi * 12 * np.arange(n) / SR))
+            put(lp_fft(trem, 1500, high=True), tb, 0.05 if mood == "tense" else 0.03)
+        if mood == "ragtime":
+            root = BASS_ROOT[ch] * 2
+            for k in range(4):
+                at = tb + k * 0.5
+                put(pluck(root if k % 2 == 0 else root * 1.5, 0.25), at, 0.22)
+                put(sum(pluck(f, 0.18) for f in ch) / 3, at + 0.25, 0.14)
+            for k in range(8):
+                if (b * 8 + k) % 3 != 2:
+                    put(pluck(mel[(b * 8 + k) % 8], 0.18), tb + k * 0.25 + (0.04 if k % 2 else 0), 0.07, pan=0.2)
+        if mood == "epic":
+            n = int(2.0 * SR)
+            put(lp_fft(rng.standard_normal(n), 600) * 0.0 + organ((ch[0] / 2, ch[0]), 2.0, 0.1, 0.4), tb, 0.08)
+    # crossfade edges
+    fi = int(0.25 * SR)
+    m = int(length * SR) + int(0.4 * SR)
+    shape = np.ones(len(seg))
+    shape[:fi] = np.linspace(0, 1, fi)
+    shape[m - int(0.4 * SR):m] = np.linspace(1, 0, int(0.4 * SR))
+    shape[m:] = 0
+    i0 = int(t0 * SR)
+    k = min(len(seg), N - i0)
+    if k > 0:
+        L[i0:i0 + k] += (seg * shape)[:k]
+        R[i0:i0 + k] += (segR * shape)[:k]
+
+
+def bio_sfx(t, name, gain):
+    if name == "whoosh":
+        add(noise_sweep(0.3, 600, 4000, rising=False), max(0, t - 0.05), gain)
+    elif name == "chime":
+        add(chime(2093.0), t, gain)
+    elif name == "cheer":
+        add(cheer(2.5) * np.linspace(1, 0, int(2.5 * SR)), t, gain)
+    elif name == "boom":
+        add(boom(), t, gain)
+    elif name == "punch":
+        add(boom()[: int(0.25 * SR)] * 0.8 + onepole(rng.standard_normal(int(0.25 * SR)), 2500) * env(int(0.25 * SR), 0.001, 0.03), t, gain)
+    elif name == "thunder":
+        n = int(2.5 * SR)
+        add(lp_fft(rng.standard_normal(n), 120) * env(n, 0.02, 0.9) * 3, t, gain)
+    elif name == "shutter":
+        add(shutter(), t, gain, pan=rng.uniform(-0.6, 0.6))
+    elif name == "rain":
+        n = int(5.0 * SR)
+        add(lp_fft(rng.standard_normal(n), 3000) * np.minimum(1, np.arange(n) / (0.5 * SR)) * np.minimum(1, (n - np.arange(n)) / (0.5 * SR)) * 0.6, t, gain)
+    elif name == "crash":
+        n = int(1.2 * SR)
+        add(lp_fft(rng.standard_normal(n), 5000) * env(n, 0.001, 0.3) + boom()[:n] if False else lp_fft(rng.standard_normal(n), 5000) * env(n, 0.001, 0.3), t, gain)
+        add(boom(), t, gain)
+    elif name == "bell":  # boxing ring bell
+        for k in range(3):
+            add(mix(bell(1250.0, 0.5), bell(1870.0, 0.4) * 0.5), t + k * 0.22, gain * 0.6)
+    elif name == "splash":
+        n = int(1.0 * SR)
+        add(lp_fft(rng.standard_normal(n), 2500) * env(n, 0.005, 0.25), t, gain)
+    elif name == "ding":
+        add(bell(1760.0, 0.6), t, gain)
+    elif name == "sad":
+        add(bell(440.0, 1.5) + bell(523.25, 1.5) * 0.6, t, gain)
+    elif name == "cash":
+        add(mix(bell(2637.0, 0.3), bell(3136.0, 0.25)), t, gain)
+        add(shutter(), t - 0.05, gain * 0.6)
+    elif name == "crowd":
+        add(cheer(3.0) * np.linspace(0.3, 1, int(3.0 * SR)) * np.linspace(1, 0.2, int(3.0 * SR)), t, gain)
+    elif name == "gavel":
+        add(boom()[: int(0.2 * SR)] + onepole(rng.standard_normal(int(0.2 * SR)), 3000) * env(int(0.2 * SR), 0.001, 0.02), t, gain)
+    elif name == "engine":
+        n = int(3.0 * SR)
+        tt = np.arange(n) / SR
+        add(lp_fft(np.sign(np.sin(2 * np.pi * 38 * tt)) * 0.5 + rng.standard_normal(n) * 0.2, 300) * np.minimum(1, tt / 0.3) * np.minimum(1, (3.0 - tt) / 0.5), t, gain)
+    elif name == "heart":
+        add(kick(), t, gain)
+        add(kick() * 0.6, t + 0.25, gain)
+    elif name == "riser":
+        add(noise_sweep(0.8, 400, 7000), t - 0.8, gain)
+    elif name == "laugh":
+        add(cheer(1.8) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * np.arange(int(1.8 * SR)) / SR)), t, gain)
+    elif name == "boo":
+        n = int(2.0 * SR)
+        tt = np.arange(n) / SR
+        v = sum(np.sin(2 * np.pi * (f + 15 * np.sin(2 * np.pi * 0.8 * tt)) * tt) for f in (110, 140, 165, 190)) / 4
+        add(lp_fft(v + rng.standard_normal(n) * 0.2, 800) * np.minimum(1, tt / 0.3) * np.minimum(1, (2 - tt) / 0.6), t, gain)
+    elif name == "slam":
+        add(boom(), t, gain)
+        add(shutter(), t, gain * 0.8)
+    else:
+        raise SystemExit(f"unknown sfx {name}")
+
+
 
 if STORY and STORY["id"] == "mj-life":
     # The life story. All moments come from the 3D choreography (scripts/story-cues.mjs).
@@ -268,6 +464,13 @@ if STORY and STORY["id"] == "mj-life":
     add(chime(2349.0), T["confetti"] + 0.1, 0.35)
     if "ask" in T:
         add(chime(1760.0) * 0.6, T["ask"] + 0.15, 0.3)                   # the question
+elif STORY and CUES and CUES.get("audio"):
+    # Biography shorts (src/short/bio): music follows each shot's mood, effects land on the shot cues.
+    A = CUES["audio"]
+    for t0, t1, mood in A["music"]:
+        bio_segment(t0, t1, mood)
+    for t, name, gain in A["sfx"]:
+        bio_sfx(t, name, gain)
 elif STORY:
     # Same moments as src/short/stories/moonwalk-story.js (keep these formulas in step).
     Ls = STORY["lines"]
@@ -323,7 +526,7 @@ else:
 mix = np.stack([L, R], axis=1)
 mix = np.tanh(mix * 1.3)
 mix /= np.max(np.abs(mix)) / 0.89
-fade = int(((1.2 if STORY["id"] == "mj-life" else 0.6) if STORY else 0.04) * SR)
+fade = int(((1.2 if STORY["id"] == "mj-life" or (CUES and CUES.get("audio")) else 0.6) if STORY else 0.04) * SR)
 mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
 mix[:int(0.003 * SR)] *= np.linspace(0, 1, int(0.003 * SR))[:, None]
 

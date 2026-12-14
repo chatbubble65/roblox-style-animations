@@ -3,9 +3,11 @@ import { createShort } from './scene.js';
 import { EASE, SAMPLE } from './choreo.js';
 import { MOONWALK_STORY } from './stories/moonwalk-story.js';
 import { MJ_LIFE } from './stories/mj-life.js';
+import { createBio } from './bio/scene.js';
+import { BIOS } from './stories/bios.js';
 
 // ?story=<id> picks the choreography; the 4-second sample is the default.
-const CHOREOS = { sample: SAMPLE, 'moonwalk-story': MOONWALK_STORY, 'mj-life': MJ_LIFE };
+const CHOREOS = { sample: SAMPLE, 'moonwalk-story': MOONWALK_STORY, 'mj-life': MJ_LIFE, ...BIOS };
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
@@ -24,7 +26,7 @@ if (params.has('nocap')) document.getElementById('cap').style.visibility = 'hidd
 // fails, the video player still works and only the Live 3D button is disabled.
 let short = null, liveError = null;
 try {
-  short = createShort(stage, { choreo: CHOREO, pixelRatio: RENDER ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, 2) });
+  short = (CHOREO.bio ? createBio : createShort)(stage, { choreo: CHOREO, pixelRatio: RENDER ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, 2) });
 } catch (e) {
   liveError = e;
   console.error(e);

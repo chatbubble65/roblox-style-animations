@@ -13,6 +13,21 @@
 
 import moonwalkStory from '../stories/moonwalk-story.json';
 import mjLife from '../stories/mj-life.json';
+// Biography shorts made with the bio engine (src/short/bio).
+import keanu_reeves from '../stories/keanu-reeves.json';
+import robert_downey_jr from '../stories/robert-downey-jr.json';
+import jim_carrey from '../stories/jim-carrey.json';
+import sylvester_stallone from '../stories/sylvester-stallone.json';
+import dwayne_johnson from '../stories/dwayne-johnson.json';
+import tina_turner from '../stories/tina-turner.json';
+import ray_charles from '../stories/ray-charles.json';
+import jackie_chan from '../stories/jackie-chan.json';
+import mike_tyson from '../stories/mike-tyson.json';
+import bethany_hamilton from '../stories/bethany-hamilton.json';
+import wilma_rudolph from '../stories/wilma-rudolph.json';
+import charlie_chaplin from '../stories/charlie-chaplin.json';
+import walt_disney from '../stories/walt-disney.json';
+import colonel_sanders from '../stories/colonel-sanders.json';
 
 export type Beat = { start: number; end: number; text: string; spread?: boolean };
 export type VoiceLine = { n: number; text: string; start: number; end: number; year?: string };
@@ -75,6 +90,20 @@ export const STORIES: Story[] = [
   narrated(moonwalkStory as NarratedJson, 'media/moonwalk-story-clean.mp4'),
   // Biography: the life of Michael Jackson, told with blocky avatars (src/stories/mj-life.json).
   narrated(mjLife as NarratedJson, 'media/mj-life-clean.mp4'),
+  narrated(keanu_reeves as NarratedJson, 'media/keanu-reeves-clean.mp4'),
+  narrated(robert_downey_jr as NarratedJson, 'media/robert-downey-jr-clean.mp4'),
+  narrated(jim_carrey as NarratedJson, 'media/jim-carrey-clean.mp4'),
+  narrated(sylvester_stallone as NarratedJson, 'media/sylvester-stallone-clean.mp4'),
+  narrated(dwayne_johnson as NarratedJson, 'media/dwayne-johnson-clean.mp4'),
+  narrated(tina_turner as NarratedJson, 'media/tina-turner-clean.mp4'),
+  narrated(ray_charles as NarratedJson, 'media/ray-charles-clean.mp4'),
+  narrated(jackie_chan as NarratedJson, 'media/jackie-chan-clean.mp4'),
+  narrated(mike_tyson as NarratedJson, 'media/mike-tyson-clean.mp4'),
+  narrated(bethany_hamilton as NarratedJson, 'media/bethany-hamilton-clean.mp4'),
+  narrated(wilma_rudolph as NarratedJson, 'media/wilma-rudolph-clean.mp4'),
+  narrated(charlie_chaplin as NarratedJson, 'media/charlie-chaplin-clean.mp4'),
+  narrated(walt_disney as NarratedJson, 'media/walt-disney-clean.mp4'),
+  narrated(colonel_sanders as NarratedJson, 'media/colonel-sanders-clean.mp4'),
   {
     id: 'moonwalk',
     title: ['What if you were', 'Michael Jackson?'],

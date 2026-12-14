@@ -1,0 +1,108 @@
+{
+  "id": "robert-downey-jr",
+  "title": [
+    "The life of",
+    "Robert Downey Jr."
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "He went from a *prison cell... to the highest-paid actor in the world.",
+      "prompt": "[excited] He went from a prison cell... to the highest-paid actor in the world.",
+      "start": 0.4,
+      "end": 4.293
+    },
+    {
+      "n": 2,
+      "year": "1970",
+      "text": "His dad's a filmmaker, and puts him in a movie at age *five.",
+      "prompt": "[upbeat] His dad's a filmmaker, and puts him in a movie at age five.",
+      "start": 4.693,
+      "end": 7.806
+    },
+    {
+      "n": 3,
+      "year": "1992",
+      "text": "By 27, he's nominated for an *Oscar.",
+      "prompt": "[excited] By twenty-seven, he's nominated for an Oscar.",
+      "start": 8.206,
+      "end": 11.015
+    },
+    {
+      "n": 4,
+      "year": "1996",
+      "text": "But *addiction takes over. Arrest after arrest.",
+      "prompt": "[serious] But addiction takes over. Arrest after arrest.",
+      "start": 11.415,
+      "end": 14.784
+    },
+    {
+      "n": 5,
+      "year": "1999",
+      "text": "Then he's sent to *prison.",
+      "prompt": "[serious] Then he's sent to prison.",
+      "start": 15.184,
+      "end": 17.015
+    },
+    {
+      "n": 6,
+      "year": "2000",
+      "text": "He gets out, lands a hit TV show... then gets arrested again, and *fired.",
+      "prompt": "[serious] He gets out, lands a hit TV show... then gets arrested again, and fired.",
+      "start": 17.415,
+      "end": 22.58
+    },
+    {
+      "n": 7,
+      "year": "2003",
+      "text": "Nobody will hire him. Then he gets *clean, for good.",
+      "prompt": "[hopeful] Nobody will hire him. Then he gets clean, for good.",
+      "start": 22.98,
+      "end": 26.607
+    },
+    {
+      "n": 8,
+      "year": "2008",
+      "text": "And Marvel takes a chance on him... *Iron Man.",
+      "prompt": "[excited] And Marvel takes a chance on him... Iron Man!",
+      "start": 27.007,
+      "end": 29.764
+    },
+    {
+      "n": 9,
+      "text": "He becomes the *highest-paid actor in the world, and finally wins an *Oscar.",
+      "prompt": "[excited] He becomes the highest-paid actor in the world, and finally wins an Oscar.",
+      "start": 30.164,
+      "end": 34.307
+    },
+    {
+      "n": 10,
+      "year": "2024",
+      "text": "Then he shocks everyone: he's coming back to Marvel... as *Doctor *Doom.",
+      "prompt": "[dramatic] Then he shocks everyone: he's coming back to Marvel... as Doctor Doom.",
+      "start": 34.707,
+      "end": 39.755
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do with a second chance? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do with a second chance? [excited] Tell me in the comments!",
+      "start": 40.155,
+      "end": 44.344
+    }
+  ],
+  "duration": 45.944,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

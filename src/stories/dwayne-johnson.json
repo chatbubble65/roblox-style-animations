@@ -1,0 +1,105 @@
+{
+  "id": "dwayne-johnson",
+  "title": [
+    "The life of",
+    "Dwayne Johnson"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "*Seven *dollars. That's all he had in his pocket.",
+      "prompt": "[serious] Seven dollars. That's all he had in his pocket.",
+      "start": 0.4,
+      "end": 3.449
+    },
+    {
+      "n": 2,
+      "year": "1986",
+      "text": "At fourteen, his family gets *evicted. He watches his mom cry.",
+      "prompt": "[softly] At fourteen, his family gets evicted. He watches his mom cry.",
+      "start": 3.849,
+      "end": 8.141
+    },
+    {
+      "n": 3,
+      "text": "He's arrested again and again as a teen... until a coach puts him on the *football team.",
+      "prompt": "[storytelling] He's arrested again and again as a teen... until a coach puts him on the football team.",
+      "start": 8.541,
+      "end": 13.386
+    },
+    {
+      "n": 4,
+      "year": "1990",
+      "text": "He plays for *Miami, chasing the NFL.",
+      "prompt": "[upbeat] He plays for Miami, chasing the NFL.",
+      "start": 13.786,
+      "end": 16.343
+    },
+    {
+      "n": 5,
+      "text": "But *injuries end that dream.",
+      "prompt": "[serious] But injuries end that dream.",
+      "start": 16.743,
+      "end": 18.795
+    },
+    {
+      "n": 6,
+      "year": "1995",
+      "text": "Cut from a team in Canada, he drives home with *seven *dollars.",
+      "prompt": "[softly] Cut from a team in Canada, he drives home with seven dollars.",
+      "start": 19.195,
+      "end": 22.824
+    },
+    {
+      "n": 7,
+      "year": "1996",
+      "text": "So he becomes a wrestler... *The *Rock.",
+      "prompt": "[excited] So he becomes a wrestler... The Rock!",
+      "start": 23.224,
+      "end": 25.647
+    },
+    {
+      "n": 8,
+      "text": "He becomes a *superstar... then Hollywood calls.",
+      "prompt": "[excited] He becomes a superstar... then Hollywood calls.",
+      "start": 26.047,
+      "end": 29.287
+    },
+    {
+      "n": 9,
+      "year": "2019",
+      "text": "He becomes the *highest-paid actor in the world.",
+      "prompt": "[proudly] He becomes the highest-paid actor in the world.",
+      "start": 29.687,
+      "end": 32.474
+    },
+    {
+      "n": 10,
+      "text": "And he named his company *Seven *Bucks... so he never forgets.",
+      "prompt": "[warmly] And he named his company Seven Bucks... so he never forgets.",
+      "start": 32.874,
+      "end": 36.549
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do with just seven dollars? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do with just seven dollars? [excited] Tell me in the comments!",
+      "start": 36.949,
+      "end": 41.572
+    }
+  ],
+  "duration": 43.172,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

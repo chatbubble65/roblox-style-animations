@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 ID="$1"
 JSON="src/stories/$ID.json"
 SECONDS_LEN=$(node -e "console.log(require('./$JSON').duration)")
-npx vite build >/dev/null
+[ -n "${SKIP_BUILD:-}" ] || npx vite build >/dev/null
 mkdir -p shots
 node scripts/story-cues.mjs "$ID" "shots/$ID-cues.json"
 .venv/bin/python -I scripts/make_audio.py "public/media/$ID-music.wav" --story "$JSON" --cues "shots/$ID-cues.json"

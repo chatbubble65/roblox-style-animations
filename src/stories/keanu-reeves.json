@@ -1,0 +1,106 @@
+{
+  "id": "keanu-reeves",
+  "title": [
+    "The life of",
+    "Keanu Reeves"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "He lost almost everyone he loved... and still became the *kindest man in Hollywood.",
+      "prompt": "[serious] He lost almost everyone he loved... [warmly] and still became the kindest man in Hollywood.",
+      "start": 0.4,
+      "end": 5.39
+    },
+    {
+      "n": 2,
+      "year": "1964",
+      "text": "Born in Beirut, his dad walks out when he's just *three.",
+      "prompt": "[storytelling] Born in Beirut, his dad walks out when he's just three.",
+      "start": 5.79,
+      "end": 9.129
+    },
+    {
+      "n": 3,
+      "text": "Four high schools, *dyslexia... so he drops out to chase acting.",
+      "prompt": "[upbeat] Four high schools, dyslexia... so he drops out to chase acting.",
+      "start": 9.529,
+      "end": 13.85
+    },
+    {
+      "n": 4,
+      "year": "1993",
+      "text": "Then his best friend, River Phoenix, dies at just *23.",
+      "prompt": "[softly] Then his best friend, River Phoenix, dies at just twenty-three.",
+      "start": 14.25,
+      "end": 17.966
+    },
+    {
+      "n": 5,
+      "year": "1994",
+      "text": "A year later, *Speed makes him a movie star.",
+      "prompt": "[excited] A year later, Speed makes him a movie star.",
+      "start": 18.366,
+      "end": 21.062
+    },
+    {
+      "n": 6,
+      "year": "1999",
+      "text": "Then *The Matrix makes him a legend.",
+      "prompt": "[excited] Then The Matrix makes him a legend.",
+      "start": 21.462,
+      "end": 23.703
+    },
+    {
+      "n": 7,
+      "year": "1999",
+      "text": "That same year, his baby daughter is *stillborn.",
+      "prompt": "[softly] That same year, his baby daughter is stillborn.",
+      "start": 24.103,
+      "end": 27.017
+    },
+    {
+      "n": 8,
+      "year": "2001",
+      "text": "Then her mother, Jennifer, dies in a *car crash.",
+      "prompt": "[softly] Then her mother, Jennifer, dies in a car crash.",
+      "start": 27.417,
+      "end": 30.486
+    },
+    {
+      "n": 9,
+      "text": "But instead of getting bitter... he got *kind.",
+      "prompt": "[warmly] But instead of getting bitter... he got kind.",
+      "start": 30.886,
+      "end": 33.63
+    },
+    {
+      "n": 10,
+      "text": "He rides the subway, gives up his seat, and reportedly shared his *Matrix money with the crew.",
+      "prompt": "[warmly] He rides the subway, gives up his seat, and reportedly shared his Matrix money with the crew.",
+      "start": 34.03,
+      "end": 38.692
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if life kept knocking you down? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if life kept knocking you down? [excited] Tell me in the comments!",
+      "start": 39.092,
+      "end": 43.852
+    }
+  ],
+  "duration": 45.452,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

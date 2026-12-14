@@ -1,0 +1,106 @@
+{
+  "id": "ray-charles",
+  "title": [
+    "The life of",
+    "Ray Charles"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "Blind by *seven, an orphan at *fifteen... and he became a *genius of music.",
+      "prompt": "[serious] Blind by seven, an orphan at fifteen... [proudly] and he became a genius of music.",
+      "start": 0.4,
+      "end": 5.568
+    },
+    {
+      "n": 2,
+      "year": "1935",
+      "text": "At five, he watches his little brother *drown. Then his eyes start to fail.",
+      "prompt": "[softly] At five, he watches his little brother drown. Then his eyes start to fail.",
+      "start": 5.968,
+      "end": 10.509
+    },
+    {
+      "n": 3,
+      "year": "1937",
+      "text": "By seven, he's completely *blind.",
+      "prompt": "[softly] By seven, he's completely blind.",
+      "start": 10.909,
+      "end": 13.349
+    },
+    {
+      "n": 4,
+      "text": "At a school for the blind, he learns to read music in *braille.",
+      "prompt": "[hopeful] At a school for the blind, he learns to read music in braille.",
+      "start": 13.749,
+      "end": 17.188
+    },
+    {
+      "n": 5,
+      "year": "1945",
+      "text": "At fifteen, his mother *dies. His father's already gone.",
+      "prompt": "[softly] At fifteen, his mother dies. His father's already gone.",
+      "start": 17.588,
+      "end": 21.371
+    },
+    {
+      "n": 6,
+      "text": "So he buys a bus ticket to the farthest city he can: *Seattle.",
+      "prompt": "[storytelling] So he buys a bus ticket to the farthest city he can: Seattle.",
+      "start": 21.771,
+      "end": 25.378
+    },
+    {
+      "n": 7,
+      "year": "1954",
+      "text": "He mixes gospel with the blues... and helps invent *soul *music.",
+      "prompt": "[excited] He mixes gospel with the blues... and helps invent soul music!",
+      "start": 25.778,
+      "end": 29.642
+    },
+    {
+      "n": 8,
+      "year": "1960",
+      "text": "*Georgia *On *My *Mind hits number one.",
+      "prompt": "[proudly] Georgia On My Mind hits number one.",
+      "start": 30.042,
+      "end": 32.533
+    },
+    {
+      "n": 9,
+      "text": "They call him *The *Genius.",
+      "prompt": "[amazed] They call him The Genius.",
+      "start": 32.933,
+      "end": 35.134
+    },
+    {
+      "n": 10,
+      "year": "2004",
+      "text": "He played for over fifty years... without ever *seeing the keys.",
+      "prompt": "[warmly] He played for over fifty years... without ever seeing the keys.",
+      "start": 35.534,
+      "end": 39.42
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if you lost your sight tomorrow? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if you lost your sight tomorrow? [excited] Tell me in the comments!",
+      "start": 39.82,
+      "end": 44.549
+    }
+  ],
+  "duration": 46.149,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

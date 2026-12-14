@@ -1,0 +1,104 @@
+{
+  "id": "bethany-hamilton",
+  "title": [
+    "The life of",
+    "Bethany Hamilton"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "At 13, a *shark took her arm. A month later... she was *surfing again.",
+      "prompt": "[serious] At thirteen, a shark took her arm. [excited] A month later... she was surfing again.",
+      "start": 0.4,
+      "end": 5.195
+    },
+    {
+      "n": 2,
+      "year": "1990",
+      "text": "Born in Hawaii, she's on a *surfboard before she can read.",
+      "prompt": "[upbeat] Born in Hawaii, she's on a surfboard before she can read.",
+      "start": 5.595,
+      "end": 8.699
+    },
+    {
+      "n": 3,
+      "text": "By eight, she's *winning competitions.",
+      "prompt": "[excited] By eight, she's winning competitions.",
+      "start": 9.099,
+      "end": 11.407
+    },
+    {
+      "n": 4,
+      "year": "2003",
+      "text": "Then, *Halloween morning. She's lying on her board...",
+      "prompt": "[softly] Then, Halloween morning. She's lying on her board...",
+      "start": 11.807,
+      "end": 15.048
+    },
+    {
+      "n": 5,
+      "text": "...when a fourteen-foot *tiger *shark bites off her left arm.",
+      "prompt": "[serious] ...when a fourteen-foot tiger shark bites off her left arm.",
+      "start": 15.448,
+      "end": 18.661
+    },
+    {
+      "n": 6,
+      "text": "She loses *sixty *percent of her blood.",
+      "prompt": "[softly] She loses sixty percent of her blood.",
+      "start": 19.061,
+      "end": 21.357
+    },
+    {
+      "n": 7,
+      "text": "Just *26 *days later... she's back on her board.",
+      "prompt": "[hopeful] Just twenty-six days later... she's back on her board.",
+      "start": 21.757,
+      "end": 25.114
+    },
+    {
+      "n": 8,
+      "text": "She learns to surf with *one *arm, kicking harder to paddle.",
+      "prompt": "[proudly] She learns to surf with one arm, kicking harder to paddle.",
+      "start": 25.514,
+      "end": 28.906
+    },
+    {
+      "n": 9,
+      "year": "2005",
+      "text": "Two years later, she wins a *national *title.",
+      "prompt": "[excited] Two years later, she wins a national title!",
+      "start": 29.306,
+      "end": 31.942
+    },
+    {
+      "n": 10,
+      "year": "2011",
+      "text": "Her story becomes the movie *Soul *Surfer.",
+      "prompt": "[warmly] Her story becomes the movie Soul Surfer.",
+      "start": 32.342,
+      "end": 34.924
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if a shark took your arm? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if a shark took your arm? [excited] Tell me in the comments!",
+      "start": 35.324,
+      "end": 40.084
+    }
+  ],
+  "duration": 41.684,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

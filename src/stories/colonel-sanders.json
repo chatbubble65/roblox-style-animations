@@ -1,0 +1,104 @@
+{
+  "id": "colonel-sanders",
+  "title": [
+    "He failed at",
+    "everything..."
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "He failed at *almost *everything... until he was *sixty-five.",
+      "prompt": "[serious] He failed at almost everything... [excited] until he was sixty-five.",
+      "start": 0.4,
+      "end": 4.379
+    },
+    {
+      "n": 2,
+      "year": "1895",
+      "text": "His dad dies when he's five, so he *cooks for the family.",
+      "prompt": "[storytelling] His dad dies when he's five, so he cooks for the family.",
+      "start": 4.779,
+      "end": 8.193
+    },
+    {
+      "n": 3,
+      "text": "He drops out of school in *seventh *grade.",
+      "prompt": "[serious] He drops out of school in seventh grade.",
+      "start": 8.593,
+      "end": 10.768
+    },
+    {
+      "n": 4,
+      "text": "Farmhand, soldier, railroad worker... *fired again and again.",
+      "prompt": "[playfully] Farmhand, soldier, railroad worker... fired again and again.",
+      "start": 11.168,
+      "end": 16.208
+    },
+    {
+      "n": 5,
+      "text": "He becomes a lawyer... until he *fights his own client in court.",
+      "prompt": "[playfully] He becomes a lawyer... until he fights his own client in court.",
+      "start": 16.608,
+      "end": 20.425
+    },
+    {
+      "n": 6,
+      "year": "1930",
+      "text": "At forty, he starts *cooking *chicken at a gas station in Kentucky.",
+      "prompt": "[upbeat] At forty, he starts cooking chicken at a gas station in Kentucky.",
+      "start": 20.825,
+      "end": 24.12
+    },
+    {
+      "n": 7,
+      "text": "But a new *highway skips his town... and he loses his business.",
+      "prompt": "[serious] But a new highway skips his town... and he loses his business.",
+      "start": 24.52,
+      "end": 28.302
+    },
+    {
+      "n": 8,
+      "year": "1955",
+      "text": "At *65, all he has is a social security check... and a *recipe.",
+      "prompt": "[softly] At sixty-five, all he has is a social security check... and a recipe.",
+      "start": 28.702,
+      "end": 33.322
+    },
+    {
+      "n": 9,
+      "text": "He drives across America, *sleeping in his car.",
+      "prompt": "[hopeful] He drives across America, sleeping in his car.",
+      "start": 33.722,
+      "end": 36.552
+    },
+    {
+      "n": 10,
+      "year": "1964",
+      "text": "Soon he has *hundreds of restaurants... and sells the company for *two *million.",
+      "prompt": "[excited] Soon he has hundreds of restaurants... and sells the company for two million!",
+      "start": 36.952,
+      "end": 41.141
+    },
+    {
+      "n": 11,
+      "text": "That man was *Colonel *Sanders. So... what would *YOU do if you had to start over at 65? Tell me in the comments!",
+      "prompt": "[amazed] That man was Colonel Sanders. [playfully] So... what would YOU do if you had to start over at sixty-five? [excited] Tell me in the comments!",
+      "start": 41.541,
+      "end": 48.312
+    }
+  ],
+  "duration": 49.912,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

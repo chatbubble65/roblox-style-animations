@@ -1,0 +1,107 @@
+{
+  "id": "tina-turner",
+  "title": [
+    "The life of",
+    "Tina Turner"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "She escaped with *36 *cents... and became a superstar at *44.",
+      "prompt": "[excited] She escaped with thirty-six cents... and became a superstar at forty-four.",
+      "start": 0.4,
+      "end": 4.649
+    },
+    {
+      "n": 2,
+      "year": "1939",
+      "text": "Born in Tennessee, she picks *cotton as a kid.",
+      "prompt": "[storytelling] Born in Tennessee, she picks cotton as a kid.",
+      "start": 5.049,
+      "end": 7.766
+    },
+    {
+      "n": 3,
+      "year": "1957",
+      "text": "At 17, she grabs a *microphone in a club... and Ike Turner hires her.",
+      "prompt": "[upbeat] At seventeen, she grabs a microphone in a club... and Ike Turner hires her.",
+      "start": 8.166,
+      "end": 12.673
+    },
+    {
+      "n": 4,
+      "year": "1960",
+      "text": "As *Ike *& *Tina, they become a hit.",
+      "prompt": "[excited] As Ike and Tina, they become a hit.",
+      "start": 13.073,
+      "end": 15.371
+    },
+    {
+      "n": 5,
+      "text": "But behind the stage, he *abuses her for years.",
+      "prompt": "[softly] But behind the stage, he abuses her for years.",
+      "start": 15.771,
+      "end": 19.028
+    },
+    {
+      "n": 6,
+      "year": "1976",
+      "text": "Then one night, she walks out with *36 *cents and a gas card.",
+      "prompt": "[serious] Then one night, she walks out with thirty-six cents and a gas card.",
+      "start": 19.428,
+      "end": 23.37
+    },
+    {
+      "n": 7,
+      "text": "She *cleans *houses to pay the bills.",
+      "prompt": "[softly] She cleans houses to pay the bills.",
+      "start": 23.77,
+      "end": 26.093
+    },
+    {
+      "n": 8,
+      "year": "1984",
+      "text": "Then at *44... What's Love Got to Do with It hits *number *one.",
+      "prompt": "[excited] Then at forty-four... What's Love Got to Do with It hits number one!",
+      "start": 26.493,
+      "end": 30.399
+    },
+    {
+      "n": 9,
+      "year": "1988",
+      "text": "She sings to *180,000 people in Rio. A *world *record.",
+      "prompt": "[amazed] She sings to one hundred and eighty thousand people in Rio. A world record!",
+      "start": 30.799,
+      "end": 35.667
+    },
+    {
+      "n": 10,
+      "year": "2023",
+      "text": "The *Queen of *Rock and *Roll... a legend until the very end.",
+      "prompt": "[proudly] The Queen of Rock and Roll... a legend until the very end.",
+      "start": 36.067,
+      "end": 40.107
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if you had to start over with 36 cents? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if you had to start over with thirty-six cents? [excited] Tell me in the comments!",
+      "start": 40.507,
+      "end": 46.089
+    }
+  ],
+  "duration": 47.689,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

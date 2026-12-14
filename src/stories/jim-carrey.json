@@ -1,0 +1,103 @@
+{
+  "id": "jim-carrey",
+  "title": [
+    "The life of",
+    "Jim Carrey"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "As a teen, he lived in a *van... one day he'd make *twenty *million a movie.",
+      "prompt": "[excited] As a teen, he lived in a van... one day he'd make twenty million a movie.",
+      "start": 0.4,
+      "end": 4.881
+    },
+    {
+      "n": 2,
+      "year": "1962",
+      "text": "Born in Canada, he makes *faces in the mirror for hours.",
+      "prompt": "[playfully] Born in Canada, he makes faces in the mirror for hours.",
+      "start": 5.281,
+      "end": 8.996
+    },
+    {
+      "n": 3,
+      "text": "Then his dad loses his job. The family works as *janitors... and lives in a van.",
+      "prompt": "[softly] Then his dad loses his job. The family works as janitors... and lives in a van.",
+      "start": 9.396,
+      "end": 14.294
+    },
+    {
+      "n": 4,
+      "text": "Jim quits school at *16 to work full-time.",
+      "prompt": "[serious] Jim quits school at sixteen to work full-time.",
+      "start": 14.694,
+      "end": 17.617
+    },
+    {
+      "n": 5,
+      "text": "His first comedy show? He gets *booed off stage.",
+      "prompt": "[playfully] His first comedy show? He gets booed off stage.",
+      "start": 18.017,
+      "end": 21.377
+    },
+    {
+      "n": 6,
+      "text": "Broke in L.A., he writes himself a check: *ten *million dollars, for acting services rendered.",
+      "prompt": "[storytelling] Broke in L.A., he writes himself a check: ten million dollars, for acting services rendered.",
+      "start": 21.777,
+      "end": 27.199
+    },
+    {
+      "n": 7,
+      "year": "1994",
+      "text": "Then everything explodes: *Ace *Ventura, *The *Mask, *Dumb and Dumber.",
+      "prompt": "[excited] Then everything explodes: Ace Ventura, The Mask, Dumb and Dumber!",
+      "start": 27.599,
+      "end": 31.871
+    },
+    {
+      "n": 8,
+      "text": "And he gets paid... *ten million dollars.",
+      "prompt": "[amazed] And he gets paid... ten million dollars.",
+      "start": 32.271,
+      "end": 35.457
+    },
+    {
+      "n": 9,
+      "year": "1996",
+      "text": "Soon he's earning *twenty million a movie.",
+      "prompt": "[excited] Soon he's earning twenty million a movie.",
+      "start": 35.857,
+      "end": 38.35
+    },
+    {
+      "n": 10,
+      "text": "And that old check? He put it in his *dad's casket.",
+      "prompt": "[softly] And that old check? He put it in his dad's casket.",
+      "start": 38.75,
+      "end": 41.629
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU write on your check? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU write on your check? [excited] Tell me in the comments!",
+      "start": 42.029,
+      "end": 46.148
+    }
+  ],
+  "duration": 47.748,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "charlie-chaplin",
+  "title": [
+    "The life of",
+    "Charlie Chaplin"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "He grew up in a *workhouse... and became the *most *famous man on Earth.",
+      "prompt": "[excited] He grew up in a workhouse... and became the most famous man on Earth.",
+      "start": 0.4,
+      "end": 4.212
+    },
+    {
+      "n": 2,
+      "year": "1889",
+      "text": "Born in London, his dad leaves, and his mom *struggles to survive.",
+      "prompt": "[storytelling] Born in London, his dad leaves, and his mom struggles to survive.",
+      "start": 4.612,
+      "end": 8.652
+    },
+    {
+      "n": 3,
+      "year": "1896",
+      "text": "At seven, he's sent to a *workhouse for the poor.",
+      "prompt": "[softly] At seven, he's sent to a workhouse for the poor.",
+      "start": 9.052,
+      "end": 12.12
+    },
+    {
+      "n": 4,
+      "text": "His mom is taken to an *asylum. Charlie sleeps on the *streets.",
+      "prompt": "[softly] His mom is taken to an asylum. Charlie sleeps on the streets.",
+      "start": 12.52,
+      "end": 16.645
+    },
+    {
+      "n": 5,
+      "text": "He *dances on stage for coins... and joins a comedy troupe.",
+      "prompt": "[upbeat] He dances on stage for coins... and joins a comedy troupe.",
+      "start": 17.045,
+      "end": 20.713
+    },
+    {
+      "n": 6,
+      "year": "1914",
+      "text": "In America, he invents a character: *The *Tramp.",
+      "prompt": "[excited] In America, he invents a character: The Tramp!",
+      "start": 21.113,
+      "end": 24.017
+    },
+    {
+      "n": 7,
+      "text": "Within a few years, he's the *most *famous man on the planet.",
+      "prompt": "[amazed] Within a few years, he's the most famous man on the planet.",
+      "start": 24.417,
+      "end": 28.028
+    },
+    {
+      "n": 8,
+      "text": "He writes, directs, stars... even *composes the music.",
+      "prompt": "[proudly] He writes, directs, stars... even composes the music.",
+      "start": 28.428,
+      "end": 32.164
+    },
+    {
+      "n": 9,
+      "year": "1940",
+      "text": "He even mocks *Hitler in The Great Dictator.",
+      "prompt": "[serious] He even mocks Hitler in The Great Dictator.",
+      "start": 32.564,
+      "end": 35.094
+    },
+    {
+      "n": 10,
+      "year": "1972",
+      "text": "Barred from America for twenty years, he returns to the *longest *standing *ovation in Oscar history.",
+      "prompt": "[warmly] Barred from America for twenty years, he returns to the longest standing ovation in Oscar history.",
+      "start": 35.494,
+      "end": 40.921
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if you couldn't say a single word? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if you couldn't say a single word? [excited] Tell me in the comments!",
+      "start": 41.321,
+      "end": 46.644
+    }
+  ],
+  "duration": 48.244,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

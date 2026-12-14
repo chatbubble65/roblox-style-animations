@@ -1,0 +1,105 @@
+{
+  "id": "wilma-rudolph",
+  "title": [
+    "The life of",
+    "Wilma Rudolph"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "Doctors said she'd *never *walk again... she became the *fastest *woman in the world.",
+      "prompt": "[serious] Doctors said she'd never walk again... [excited] she became the fastest woman in the world.",
+      "start": 0.4,
+      "end": 4.853
+    },
+    {
+      "n": 2,
+      "year": "1940",
+      "text": "Born tiny and sick, the twentieth of *22 kids.",
+      "prompt": "[storytelling] Born tiny and sick, the twentieth of twenty-two kids.",
+      "start": 5.253,
+      "end": 9.147
+    },
+    {
+      "n": 3,
+      "year": "1944",
+      "text": "At four, *polio twists her left leg. Doctors say she'll never walk again.",
+      "prompt": "[softly] At four, polio twists her left leg. Doctors say she'll never walk again.",
+      "start": 9.547,
+      "end": 14.477
+    },
+    {
+      "n": 4,
+      "text": "She wears a heavy *metal *brace... and her family massages her leg every day.",
+      "prompt": "[warmly] She wears a heavy metal brace... and her family massages her leg every day.",
+      "start": 14.877,
+      "end": 19.145
+    },
+    {
+      "n": 5,
+      "year": "1952",
+      "text": "At twelve, she takes off the brace... and *runs.",
+      "prompt": "[excited] At twelve, she takes off the brace... and runs!",
+      "start": 19.545,
+      "end": 22.569
+    },
+    {
+      "n": 6,
+      "text": "A college coach spots her *speed.",
+      "prompt": "[upbeat] A college coach spots her speed.",
+      "start": 22.969,
+      "end": 25.001
+    },
+    {
+      "n": 7,
+      "year": "1956",
+      "text": "At sixteen, she wins an *Olympic *medal.",
+      "prompt": "[excited] At sixteen, she wins an Olympic medal!",
+      "start": 25.401,
+      "end": 27.971
+    },
+    {
+      "n": 8,
+      "year": "1960",
+      "text": "Then in Rome, she wins *three *gold *medals.",
+      "prompt": "[excited] Then in Rome, she wins three gold medals!",
+      "start": 28.371,
+      "end": 31.092
+    },
+    {
+      "n": 9,
+      "text": "The papers call her *the *fastest *woman in the world.",
+      "prompt": "[proudly] The papers call her the fastest woman in the world.",
+      "start": 31.492,
+      "end": 34.289
+    },
+    {
+      "n": 10,
+      "text": "Back home, she makes sure her parade is open to *everyone, Black and white.",
+      "prompt": "[warmly] Back home, she makes sure her parade is open to everyone, Black and white.",
+      "start": 34.689,
+      "end": 39.291
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if they said you'd never walk? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if they said you'd never walk? [excited] Tell me in the comments!",
+      "start": 39.691,
+      "end": 44.615
+    }
+  ],
+  "duration": 46.215,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

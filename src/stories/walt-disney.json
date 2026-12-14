@@ -1,0 +1,106 @@
+{
+  "id": "walt-disney",
+  "title": [
+    "The life of",
+    "Walt Disney"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "He went *bankrupt, lost his best character... then built an *empire.",
+      "prompt": "[serious] He went bankrupt, lost his best character... [excited] then built an empire.",
+      "start": 0.4,
+      "end": 4.827
+    },
+    {
+      "n": 2,
+      "year": "1906",
+      "text": "He grows up on a farm in Missouri, *drawing the animals.",
+      "prompt": "[warmly] He grows up on a farm in Missouri, drawing the animals.",
+      "start": 5.227,
+      "end": 8.19
+    },
+    {
+      "n": 3,
+      "year": "1918",
+      "text": "At sixteen, he lies about his age to drive an *ambulance in France.",
+      "prompt": "[storytelling] At sixteen, he lies about his age to drive an ambulance in France.",
+      "start": 8.59,
+      "end": 12.494
+    },
+    {
+      "n": 4,
+      "year": "1923",
+      "text": "His first cartoon studio goes *bankrupt.",
+      "prompt": "[serious] His first cartoon studio goes bankrupt.",
+      "start": 12.894,
+      "end": 15.284
+    },
+    {
+      "n": 5,
+      "text": "He moves to Hollywood with *forty *dollars and a suitcase.",
+      "prompt": "[hopeful] He moves to Hollywood with forty dollars and a suitcase.",
+      "start": 15.684,
+      "end": 18.609
+    },
+    {
+      "n": 6,
+      "year": "1928",
+      "text": "Then his distributor takes his hit character, *Oswald, and most of his animators.",
+      "prompt": "[serious] Then his distributor takes his hit character, Oswald, and most of his animators.",
+      "start": 19.009,
+      "end": 23.443
+    },
+    {
+      "n": 7,
+      "text": "On the train home... he dreams up a *mouse.",
+      "prompt": "[amazed] On the train home... he dreams up a mouse.",
+      "start": 23.843,
+      "end": 27.062
+    },
+    {
+      "n": 8,
+      "year": "1937",
+      "text": "Everyone calls *Snow *White his folly. It becomes the *biggest movie of its time.",
+      "prompt": "[excited] Everyone calls Snow White his folly. It becomes the biggest movie of its time!",
+      "start": 27.462,
+      "end": 32.002
+    },
+    {
+      "n": 9,
+      "year": "1955",
+      "text": "Then he opens *Disneyland.",
+      "prompt": "[excited] Then he opens Disneyland!",
+      "start": 32.402,
+      "end": 34.361
+    },
+    {
+      "n": 10,
+      "text": "He wins *22 *Oscars... more than anyone in history.",
+      "prompt": "[proudly] He wins twenty-two Oscars... more than anyone in history.",
+      "start": 34.761,
+      "end": 38.48
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if someone stole your best idea? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if someone stole your best idea? [excited] Tell me in the comments!",
+      "start": 38.88,
+      "end": 44.071
+    }
+  ],
+  "duration": 45.671,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}

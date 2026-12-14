@@ -1,0 +1,103 @@
+{
+  "id": "sylvester-stallone",
+  "title": [
+    "The life of",
+    "Sylvester Stallone"
+  ],
+  "voiceDirection": "Energetic, friendly short-form storyteller (the user's own ElevenLabs voice 'roblox', eleven_v4 with delivery tags). Line 1 is a hook; the low points soft and serious; the comeback big; the last line a playful question to the viewer plus a call to comment. Do not imitate the subject's voice.",
+  "leadIn": 0.4,
+  "gap": 0.4,
+  "tail": 1.6,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "roblox",
+    "voice_id": "gUn5ZSlbTzFKXYRl1IEb"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "text": "He was so broke he sold his *dog... then wrote a movie that won *Best *Picture.",
+      "prompt": "[excited] He was so broke he sold his dog... then wrote a movie that won Best Picture.",
+      "start": 0.4,
+      "end": 4.931
+    },
+    {
+      "n": 2,
+      "year": "1946",
+      "text": "At birth, a doctor's forceps *paralyze part of his face.",
+      "prompt": "[storytelling] At birth, a doctor's forceps paralyze part of his face.",
+      "start": 5.331,
+      "end": 8.912
+    },
+    {
+      "n": 3,
+      "text": "Kids mock his slurred speech. Agents *reject him again and again.",
+      "prompt": "[serious] Kids mock his slurred speech. Agents reject him again and again.",
+      "start": 9.312,
+      "end": 13.76
+    },
+    {
+      "n": 4,
+      "text": "Broke, he sells his best friend, his dog *Butkus, for forty dollars.",
+      "prompt": "[softly] Broke, he sells his best friend, his dog Butkus, for forty dollars.",
+      "start": 14.16,
+      "end": 18.686
+    },
+    {
+      "n": 5,
+      "year": "1975",
+      "text": "Then he watches an unknown boxer go the distance with *Muhammad *Ali...",
+      "prompt": "[storytelling] Then he watches an unknown boxer go the distance with Muhammad Ali...",
+      "start": 19.086,
+      "end": 22.762
+    },
+    {
+      "n": 6,
+      "text": "...and writes *Rocky in just three days.",
+      "prompt": "[excited] ...and writes Rocky in just three days.",
+      "start": 23.162,
+      "end": 25.485
+    },
+    {
+      "n": 7,
+      "text": "Studios offer a *fortune for the script. He says no... unless *he plays Rocky.",
+      "prompt": "[serious] Studios offer a fortune for the script. He says no... [proudly] unless he plays Rocky.",
+      "start": 25.885,
+      "end": 31.251
+    },
+    {
+      "n": 8,
+      "text": "They give in. And the first thing he does? Buys back his *dog.",
+      "prompt": "[warmly] They give in. And the first thing he does? Buys back his dog.",
+      "start": 31.651,
+      "end": 35.407
+    },
+    {
+      "n": 9,
+      "year": "1977",
+      "text": "Rocky wins *Best *Picture... and Butkus is *in the movie.",
+      "prompt": "[excited] Rocky wins Best Picture... and Butkus is in the movie!",
+      "start": 35.807,
+      "end": 39.07
+    },
+    {
+      "n": 10,
+      "text": "Rocky, Rambo... he becomes a *movie *legend.",
+      "prompt": "[proudly] Rocky, Rambo... he becomes a movie legend.",
+      "start": 39.47,
+      "end": 43.059
+    },
+    {
+      "n": 11,
+      "text": "So... what would *YOU do if you had to sell what you love most? Tell me in the comments!",
+      "prompt": "[playfully] So... what would YOU do if you had to sell what you love most? [excited] Tell me in the comments!",
+      "start": 43.459,
+      "end": 48.729
+    }
+  ],
+  "duration": 50.329,
+  "voiceFiles": true,
+  "voiceExt": "wav",
+  "voiceTimingSource": "voice files"
+}
