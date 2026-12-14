@@ -94,7 +94,7 @@ a company licence. See https://www.remotion.dev/license.
 
 ---
 
-# Narrated stories (voiceover by Higgsfield, captions by Remotion)
+# Narrated stories (voiceover by ElevenLabs, captions by Remotion)
 
 One file holds each story's script and timing, shared by every step:
 `src/stories/<id>.json`: title, voice direction, and the narration lines with start/end times.
@@ -112,7 +112,7 @@ story.html                             player page for the story
 
 Workflow for a new story:
 1. Write the narration in `src/stories/<id>.json` and the choreography in `src/short/stories/<id>.js`.
-2. Generate one voice file per line with Higgsfield into `public/media/vo/<id>/<n>.mp3`.
+2. Generate one voice file per line (ElevenLabs connector) into `public/media/vo/<id>/<n>.wav`.
 3. Then run:
 
 ```bash
@@ -128,7 +128,7 @@ Without voice files, the same steps produce a preview timed to estimated line le
 | id | length | page | video |
 |---|---|---|---|
 | `moonwalk-story` | 17 s | `story.html` | `public/media/moonwalk-story.mp4` |
-| `mj-life` | 50 s (Higgsfield voice) | `mj-life.html` | `public/media/mj-life.mp4` |
+| `mj-life` | 52 s (ElevenLabs voice) | `mj-life.html` | `public/media/mj-life.mp4` |
 
 `mj-life` (a biography, 1958–2009) adds to the scene engine (all optional, see the top of `src/short/scene.js`):
 extra avatars (the brothers, the kid at the end), kid-size scaling (Root bone scale), per-era rim light
@@ -139,4 +139,4 @@ Facts used are listed in `docs/voiceover-mj-life.md`.
 
 Voice files from a TTS service usually need tidying before `sync-vo`: `scripts/tidy_vo.py <dir> [max_pause] [tempo]`
 trims silence, caps pauses and can speed speech up (pitch kept) to hit a length target; the originals stay in `<dir>/raw/`.
-`mj-life` used `tidy_vo.py public/media/vo/mj-life 0.25 1.2` (Higgsfield `seed_audio`, preset voice "Desmond").
+`mj-life` used `tidy_vo.py public/media/vo/mj-life 0.3 1.18` (ElevenLabs `eleven_v4`, library voice "Liam – Friendly US Storyteller"). The silence threshold is relative to each file's peak, so softly delivered lines keep their words.

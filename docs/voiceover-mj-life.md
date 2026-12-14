@@ -1,30 +1,32 @@
-# Voiceover sheet: "The life of Michael Jackson" (about 50 s)
+# Voiceover sheet: "The life of Michael Jackson" (about 52 s)
 
-Generate one audio file per line with Higgsfield and save them as
-`public/media/vo/mj-life/1.mp3` … `11.mp3` (or all `.wav`). Voice only: no music or effects.
-Use the **same voice for every line**.
+Generated with **ElevenLabs** (Claude's ElevenLabs connector, `creative_generate_speech`), model `eleven_v4`,
+library voice **"Liam – Friendly US Storyteller"** (`VWoZS7XxvCTNUPpiPuUJ`), one take per line.
+Saved as `public/media/vo/mj-life/raw/1.wav` … `11.wav` (converted from the mp3s), then tidied with
+`tidy_vo.py public/media/vo/mj-life 0.3 1.18`. Voice only: no music or effects. Same voice for every line.
 
-**Voice:** a warm storytelling narrator (documentary meets YouTube Shorts). A Higgsfield preset voice:
-**do not clone or imitate Michael Jackson's voice.**
+**Do not clone or imitate Michael Jackson's voice**: a stock narrator voice only.
 
-**Higgsfield models that do this** (seen in the Higgsfield model list): `text2speech_v2` (engines: elevenlabs,
-minimax, seed_speech, vibe_voice, cozy_voice; preset voices), `elevenlabs_v4` / `elevenlabs_v4_turbo`
-(one dialogue turn per line), `qwen_audio_tts` (has a free-text `instruction` for delivery).
-Generating needs the **full** Higgsfield connector (https://higgsfield.ai/mcp?tab=claude); the read-only one can't.
+The bracketed tags are `eleven_v4` delivery directions; they are sent to ElevenLabs but are not spoken and
+are not part of the caption text in `src/stories/mj-life.json`.
 
-| File | Year badge | Line | Delivery |
-|---|---|---|---|
-| 1.mp3 | 1958 | Gary, Indiana, 1958. Michael is born, the eighth of ten kids. | Light, nostalgic, "once upon a time" |
-| 2.mp3 | 1964 | By age six, he's singing with his brothers. | Warm, a smile in the voice |
-| 3.mp3 | 1969 | The Jackson 5 sign to Motown... and their first four singles hit number one. | Building; punch "number one" |
-| 4.mp3 | 1982 | Then he goes solo. Thriller becomes the best-selling album of all time. | Beat after "solo"; big on "Thriller" |
-| 5.mp3 | 1983 | He glides backwards on TV... the moonwalk. The world goes crazy. | Awe on "the moonwalk", then hype |
-| 6.mp3 | | The King of Pop sells out stadiums around the planet. | Peak energy |
-| 7.mp3 | 2005 | But fame gets heavy. Cameras everywhere. Rumors. A trial... and the jury finds him not guilty. | Slower and heavier; clipped "Cameras everywhere. Rumors."; relief on "not guilty" |
-| 8.mp3 | 2009 | He's rehearsing a huge comeback: fifty shows in London. | Hopeful |
-| 9.mp3 | | Weeks before opening night, his heart stops. He was fifty. | Quiet and gentle; a breath before "his heart stops". No drama, just respect |
-| 10.mp3 | | But the music never stopped... and somewhere, a kid is still learning to moonwalk. | Soft, then a warm smile on "moonwalk" |
-| 11.mp3 | | So... what would YOU do if you found the glove? | A direct, playful question to the viewer, smiling; lean on "YOU" |
+| File | Year badge | Prompt sent to ElevenLabs |
+|---|---|---|
+| 1 | 1958 | [excited] This kid becomes the biggest star on Earth. [storytelling] Gary, Indiana, 1958... the eighth of ten kids. |
+| 2 | 1964 | [upbeat] By age six, he's already singing lead with his brothers. |
+| 3 | 1969 | [upbeat] The Jackson 5 sign to Motown... and their first four singles? [excited] All number one. |
+| 4 | 1982 | Then he goes solo. And Thriller? [excited] The best-selling album of all time. |
+| 5 | 1983 | Live on TV, he glides backwards... [amazed] the moonwalk. [excited] The world loses its mind. |
+| 6 | | [proudly] The King of Pop. Sold-out stadiums all over the world. |
+| 7 | 2005 | [serious] But fame gets heavy. Cameras everywhere. Rumors. A trial... and the verdict? Not guilty. |
+| 8 | 2009 | [hopeful] Now he's rehearsing a massive comeback: fifty shows in London. |
+| 9 | | [softly] Weeks before opening night... his heart stops. He was just fifty. |
+| 10 | | [warmly] But the music never stopped. And somewhere, right now, a kid is still learning to moonwalk. |
+| 11 | | [playfully] So... what would YOU do if you found the glove? [excited] Tell me in the comments! |
+
+Line 1 opens with a hook and line 11 ends on a call to comment. The choreography keys off words in the
+lines ("number one", "Thriller", "not guilty", "heart", "somewhere", "still", "moonwalk"), so keep those
+words if the script changes.
 
 Then:
 

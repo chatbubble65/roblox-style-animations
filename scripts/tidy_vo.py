@@ -28,7 +28,8 @@ for f in sorted(os.listdir(raw), key=lambda s: int(s.split(".")[0])):
     mono = np.abs(x).max(axis=1)
     win = int(0.02 * sr)
     env = np.convolve(mono, np.ones(win) / win, mode="same")
-    loud = env > 10 ** (-42 / 20)
+    # relative to this file's peak, so a softly-delivered line isn't mistaken for silence
+    loud = env > env.max() * 10 ** (-34 / 20)
     idx = np.flatnonzero(loud)
     a, b = max(0, idx[0] - int(0.04 * sr)), min(len(x), idx[-1] + int(0.12 * sr))
     keep = np.zeros(len(x), bool)
